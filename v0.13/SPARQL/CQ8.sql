@@ -6,13 +6,13 @@ PREFIX LFTDO: <https://github.com/tumelomodise/LFTDO#>
 #CQ8: Purpose is to retrieve a specific livestock TheftEvent chain including indicators and severity.
 SELECT DISTINCT ?AffectedLivestock ?LivestockSpecies ?AnimalID ?TheftIndicator ?AlertLevel ?TheftEvent 
 ?TheftEventStatus ?TheftEventTime ?Location ?Latitude ?Longitude ?NotifiedParticipant ?ParticipantRole ?SensorValue ?representsDataType ?hasUoM
-?inferredByRule
+#?inferredByRule
 WHERE {
 ?TheftEvent a LFTDO:TheftEvent .
 ?TheftEvent LFTDO:affectsLivestock ?AffectedLivestock .
 ?TheftEvent LFTDO:isTriggeredBy ?AbnormalState .
 ?AbnormalState LFTDO:isTransitionedFrom ?NormalState .
-?AbnormalState LFTDO:inferredByRule ?inferredByRule
+#?AbnormalState LFTDO:inferredByRule ?inferredByRule.
 ?NormalState LFTDO:isCurrentBehaviourStateOf ?Behaviour .
 ?AffectedLivestock LFTDO:exhibits ?Behaviour .
 ?TheftEvent LFTDO:isSupportedBy ?TheftIndicator .

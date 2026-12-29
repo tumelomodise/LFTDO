@@ -51,7 +51,7 @@ Main Entities:
     terms:license "https://creativecommons.org/licenses/by/4.0/" ;
     rdfs:comment """Livestock Farming Theft Detection Ontology(LFTDO)
 Author: Tumelo Modise, 209332175,Date : 13 September 2023,
-Updated: 01/03/2026
+Updated: 28/12/2026
 University: Tshwane University of Technology(TUT)
 Subject:Masters of Computing in Computer Science 
 Supervisors: Dr A Buitengdag,Dr Z Dawood,Prof J

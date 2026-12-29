@@ -20,7 +20,7 @@
         <terms:license>https://creativecommons.org/licenses/by/4.0/</terms:license>
         <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Livestock Farming Theft Detection Ontology(LFTDO)
 Author: Tumelo Modise, 209332175,Date : 13 September 2023,
-Updated: 01/03/2026
+Updated: 28/12/2026
 University: Tshwane University of Technology(TUT)
 Subject:Masters of Computing in Computer Science 
 Supervisors: Dr A Buitengdag,Dr Z Dawood,Prof J
@@ -3578,12 +3578,6 @@ True/False: The system can handle horizontal or vertical growth.</rdfs:comment>
         <rdfs:subClassOf rdf:resource="https://github.com/tumelomodise/LFTDO#BehaviourState"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://github.com/tumelomodise/LFTDO#isCharacterisedBy"/>
-                <owl:someValuesFrom rdf:resource="https://github.com/tumelomodise/LFTDO#TheftIndicator"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
                 <owl:onProperty rdf:resource="https://github.com/tumelomodise/LFTDO#isCurrentBehaviourStateOf"/>
                 <owl:someValuesFrom rdf:resource="https://github.com/tumelomodise/LFTDO#Behaviour"/>
             </owl:Restriction>
@@ -5644,7 +5638,11 @@ N.B: This values be added into application parameters and can be adjusted to as 
 
     <!-- https://github.com/tumelomodise/LFTDO#GoatRunningState -->
 
-    <owl:Class rdf:about="https://github.com/tumelomodise/LFTDO#GoatRunningState"/>
+    <owl:Class rdf:about="https://github.com/tumelomodise/LFTDO#GoatRunningState">
+        <rdfs:subClassOf rdf:resource="https://github.com/tumelomodise/LFTDO#NormalState"/>
+        <rdfs:comment>GoatRunningState</rdfs:comment>
+        <rdfs:label>GoatRunningState</rdfs:label>
+    </owl:Class>
     
 
 
@@ -7881,6 +7879,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <isDetectedBy rdf:resource="https://github.com/tumelomodise/LFTDO#TheftDetectionSystem"/>
         <isRecordedIn rdf:resource="https://github.com/tumelomodise/LFTDO#Database001"/>
         <isSupportedBy rdf:resource="https://github.com/tumelomodise/LFTDO#HighSpeedTheftIndicator"/>
+        <isTriggeredBy rdf:resource="https://github.com/tumelomodise/LFTDO#HighSpeedTheftState"/>
         <hasTheftEventStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Investigation</hasTheftEventStatus>
         <hasTheftEventTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-01T13:00:00</hasTheftEventTime>
         <triggersAlertLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medium</triggersAlertLevel>
@@ -10907,7 +10906,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasTransmissionTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-15T13:05:00</hasTransmissionTimeStamp>
         <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Celsius</hasUoM>
         <hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40</hasValue>
-        <representsDataType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BodyThermometer </representsDataType>
+        <representsDataType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BodyThermometer</representsDataType>
         <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowSensorData001_1</rdfs:comment>
         <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowSensorData001_1</rdfs:label>
     </owl:NamedIndividual>
@@ -10941,7 +10940,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasTransmissionTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-15T13:05:00</hasTransmissionTimeStamp>
         <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Celsius</hasUoM>
         <hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30</hasValue>
-        <representsDataType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AmbientThermometer </representsDataType>
+        <representsDataType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AmbientThermometer</representsDataType>
         <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowSensorData001_3</rdfs:comment>
         <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowSensorData001_3</rdfs:label>
     </owl:NamedIndividual>
@@ -14876,10 +14875,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#CowTrackerCollar001">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Device"/>
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#EndDevice"/>
-        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#CowSensorData001_1"/>
-        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#CowSensorData001_2"/>
-        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#CowSensorData001_3"/>
-        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#SensorData004"/>
+        <hasComponent rdf:resource="https://github.com/tumelomodise/LFTDO#CowTrackerSensor001_2"/>
         <isAttachedTo rdf:resource="https://github.com/tumelomodise/LFTDO#Cow001"/>
         <transmitSensorDataTo rdf:resource="https://github.com/tumelomodise/LFTDO#DataTransmission1"/>
         <hasDeviceID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12346</hasDeviceID>
@@ -16591,6 +16587,50 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <isDeviceOnline rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isDeviceOnline>
         <isSuitableForRuralAreas rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isSuitableForRuralAreas>
         <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowTrackerCollar101</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://github.com/tumelomodise/LFTDO#CowTrackerSensor001_1 -->
+
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#CowTrackerSensor001_1">
+        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Sensor"/>
+        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#CowSensorData001_1"/>
+        <isSensorOf rdf:resource="https://github.com/tumelomodise/LFTDO#CowTrackerCollar001"/>
+        <hasSensorType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BodyThermometer</hasSensorType>
+        <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Celsius</hasUoM>
+        <isSensorCalibrated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isSensorCalibrated>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowTrackerSensor001_1</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowTrackerSensor001_1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://github.com/tumelomodise/LFTDO#CowTrackerSensor001_2 -->
+
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#CowTrackerSensor001_2">
+        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Sensor"/>
+        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#CowSensorData001_2"/>
+        <hasSensorType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Accelerometer</hasSensorType>
+        <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">km/h</hasUoM>
+        <isSensorCalibrated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isSensorCalibrated>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowTrackerSensor001_2</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowTrackerSensor001_2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://github.com/tumelomodise/LFTDO#CowTrackerSensor001_3 -->
+
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#CowTrackerSensor001_3">
+        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Sensor"/>
+        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#CowSensorData001_3"/>
+        <isSensorOf rdf:resource="https://github.com/tumelomodise/LFTDO#CowTrackerCollar001"/>
+        <hasSensorType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AmbientThermometer</hasSensorType>
+        <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Celsius</hasUoM>
+        <isSensorCalibrated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isSensorCalibrated>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowTrackerSensor001_3</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CowTrackerSensor001_3</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -18562,7 +18602,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GPSTrackingMethod">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#DetectionMethod"/>
         <analyses rdf:resource="https://github.com/tumelomodise/LFTDO#Database001"/>
-        <triggers rdf:resource="https://github.com/tumelomodise/LFTDO#GoatHighTheftEvent001"/>
+        <detects rdf:resource="https://github.com/tumelomodise/LFTDO#GoatHighTheftEvent001"/>
         <rdfs:comment>GPSTrackingSystem</rdfs:comment>
     </owl:NamedIndividual>
     
@@ -18573,17 +18613,17 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#Goat001">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Goat"/>
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Livestock"/>
-        <exhibits rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazing"/>
-        <exhibits rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazing1"/>
+        <exhibits rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazing001_1"/>
         <hasCurrentLocation rdf:resource="https://github.com/tumelomodise/LFTDO#PastureLocation001"/>
         <isAttachedToDevice rdf:resource="https://github.com/tumelomodise/LFTDO#GoatTrackerCollar001"/>
         <isLocatedAtFarm rdf:resource="https://github.com/tumelomodise/LFTDO#Farm001"/>
         <isOwnedByFarmer rdf:resource="https://github.com/tumelomodise/LFTDO#Farmer001"/>
-        <hasAnimalID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goat100</hasAnimalID>
+        <hasAnimalID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goat001</hasAnimalID>
         <hasBreed rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alpine</hasBreed>
         <hasGoatBodyConditionScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasGoatBodyConditionScore>
         <hasSpecies rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goat</hasSpecies>
-        <rdfs:label>Goat001</rdfs:label>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goat001</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goat001</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -21583,7 +21623,6 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
 
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatGrazing">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Grazing"/>
-        <exhibitedBy rdf:resource="https://github.com/tumelomodise/LFTDO#Goat001"/>
         <hasBehaviourEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-01T22:00:00</hasBehaviourEndTime>
         <hasBehaviourStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-01T21:00:00</hasBehaviourStartTime>
         <hasDuration rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10</hasDuration>
@@ -21593,33 +21632,17 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
     
 
 
-    <!-- https://github.com/tumelomodise/LFTDO#GoatGrazing1 -->
+    <!-- https://github.com/tumelomodise/LFTDO#GoatGrazing001_1 -->
 
-    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatGrazing1">
-        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Behaviour"/>
-        <exhibitedBy rdf:resource="https://github.com/tumelomodise/LFTDO#Goat001"/>
-        <hasBehaviourEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-01T18:30:00</hasBehaviourEndTime>
-        <hasBehaviourStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-01T18:00:00</hasBehaviourStartTime>
-        <rdfs:label>GoatGrazing001</rdfs:label>
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatGrazing001_1">
+        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Grazing"/>
+        <hasCurrentBehaviourState rdf:resource="https://github.com/tumelomodise/LFTDO#NormalGoatGrazingState"/>
+        <hasBehaviourEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-15T13:10:00</hasBehaviourEndTime>
+        <hasBehaviourStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-15T13:05:00</hasBehaviourStartTime>
+        <hasDuration rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">300</hasDuration>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatGrazing001_1</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatGrazing001_1</rdfs:label>
     </owl:NamedIndividual>
-    
-
-
-    <!-- https://github.com/tumelomodise/LFTDO#GoatGrazingState1 -->
-
-    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatGrazingState1">
-        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#BehaviourState"/>
-        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazingState"/>
-        <isCurrentBehaviourStateOf rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazing1"/>
-        <hasSpeed rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</hasSpeed>
-        <rdfs:label>GoatGrazingState1</rdfs:label>
-    </owl:NamedIndividual>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazingState1"/>
-        <owl:annotatedProperty rdf:resource="https://github.com/tumelomodise/LFTDO#hasSpeed"/>
-        <owl:annotatedTarget rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</owl:annotatedTarget>
-        <rdfs:comment>The actual speed this Goat001 is running/moving. This will executed again the different build SWRL e.g. TransitionFromNormalBehaviour state to Abnormal if the Baseline value and the allowed Deviation percentage has been exceeded.</rdfs:comment>
-    </owl:Axiom>
     
 
 
@@ -21627,11 +21650,11 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
 
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatHighTheftEvent001">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#TheftEvent"/>
-        <affectsLivestock rdf:resource="https://github.com/tumelomodise/LFTDO#Goat001"/>
         <atIncidentLocation rdf:resource="https://github.com/tumelomodise/LFTDO#PastureLocation001"/>
         <isAlertInitiatedBy rdf:resource="https://github.com/tumelomodise/LFTDO#HighGoatBehaviourTheftIndicator001"/>
+        <isDetectedBy rdf:resource="https://github.com/tumelomodise/LFTDO#TheftDetectionSystem"/>
+        <isRecordedIn rdf:resource="https://github.com/tumelomodise/LFTDO#Database001"/>
         <isSupportedBy rdf:resource="https://github.com/tumelomodise/LFTDO#HighGoatBehaviourTheftIndicator001"/>
-        <isTriggeredBy rdf:resource="https://github.com/tumelomodise/LFTDO#UnsualGoatMovement"/>
         <hasTheftEventStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Investigation</hasTheftEventStatus>
         <hasTheftEventTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-01T22:00:00</hasTheftEventTime>
         <triggersAlertLevel>High</triggersAlertLevel>
@@ -21644,7 +21667,6 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
 
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatSensorData001">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#SensorData"/>
-        <isGeneratedByDevice rdf:resource="https://github.com/tumelomodise/LFTDO#GoatTrackerCollar001"/>
         <isStoredIn rdf:resource="https://github.com/tumelomodise/LFTDO#Database001"/>
         <hasSensorTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-15T13:05:00</hasSensorTimeStamp>
         <hasTemporalContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</hasTemporalContext>
@@ -21655,6 +21677,23 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <representsDataType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Motion</representsDataType>
         <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatSensorData001</rdfs:comment>
         <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatSensorData001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://github.com/tumelomodise/LFTDO#GoatSensorData001_1 -->
+
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatSensorData001_1">
+        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#SensorData"/>
+        <isStoredIn rdf:resource="https://github.com/tumelomodise/LFTDO#Database001"/>
+        <hasSensorTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-15T13:05:00</hasSensorTimeStamp>
+        <hasTemporalContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</hasTemporalContext>
+        <hasTransmissionTimeStamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-15T13:05:00</hasTransmissionTimeStamp>
+        <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">m/s</hasUoM>
+        <hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</hasValue>
+        <representsDataType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Motion</representsDataType>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatSensorData001_1</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatSensorData001_1</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -25706,21 +25745,15 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
 
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatTrackerCollar001">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Device"/>
-        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#EndDevice"/>
-        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#GoatSensorData001"/>
-        <isAttachedTo rdf:resource="https://github.com/tumelomodise/LFTDO#Goat001"/>
         <transmitSensorDataTo rdf:resource="https://github.com/tumelomodise/LFTDO#DataTransmission1"/>
-        <hasDeviceID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12345</hasDeviceID>
-        <hasDeviceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GPS</hasDeviceType>
         <hasDeviceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">StandardGPSCollar</hasDeviceType>
         <hasLatitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-25.8878</hasLatitude>
         <hasLongitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">28.1608</hasLongitude>
         <hasPowerStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Off</hasPowerStatus>
         <isDeviceOnline rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isDeviceOnline>
-        <isSuitableForRuralAreas rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isSuitableForRuralAreas>
         <isSuitableForRuralAreas rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isSuitableForRuralAreas>
-        <rdfs:comment>GoatTrackerCollar001</rdfs:comment>
-        <rdfs:label>GoatTrackerCollar001</rdfs:label>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatTrackerCollar001</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatTrackerCollar001</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -27404,6 +27437,21 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <isSuitableForRuralAreas rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isSuitableForRuralAreas>
         <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatTrackerCollar100</rdfs:comment>
         <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatTrackerCollar100</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://github.com/tumelomodise/LFTDO#GoatTrackerSensor001_1 -->
+
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#GoatTrackerSensor001_1">
+        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Sensor"/>
+        <generatesData rdf:resource="https://github.com/tumelomodise/LFTDO#GoatSensorData001_1"/>
+        <isSensorOf rdf:resource="https://github.com/tumelomodise/LFTDO#GoatTrackerCollar001"/>
+        <hasSensorType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Accelerometer</hasSensorType>
+        <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">m/s</hasUoM>
+        <isSensorCalibrated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isSensorCalibrated>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatTrackerSensor001_1</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GoatTrackerSensor001_1</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -29188,7 +29236,6 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#HighCattleBehaviourTheftIndicator002">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#TheftIndicator"/>
         <initiatesAlert rdf:resource="https://github.com/tumelomodise/LFTDO#ComplexTheftEvent001"/>
-        <initiatesAlert rdf:resource="https://github.com/tumelomodise/LFTDO#GoatHighTheftEvent001"/>
         <triggersAlertLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</triggersAlertLevel>
         <rdfs:label>HighCattleBehaviourTheftIndicator002</rdfs:label>
     </owl:NamedIndividual>
@@ -29209,9 +29256,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
 
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#HighGoatBehaviourTheftIndicator001">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#TheftIndicator"/>
-        <indicatedBy rdf:resource="https://github.com/tumelomodise/LFTDO#UnsualGoatMovement"/>
         <initiatesAlert rdf:resource="https://github.com/tumelomodise/LFTDO#GoatHighTheftEvent001"/>
-        <isDetectedBy rdf:resource="https://github.com/tumelomodise/LFTDO#TheftDetectionSystem"/>
         <triggersAlertLevel>High</triggersAlertLevel>
         <rdfs:label>HighGoatBehaviourTheftIndicator001</rdfs:label>
     </owl:NamedIndividual>
@@ -29260,8 +29305,11 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
 
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#HighSpeedTheftEvent">
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#TheftEvent"/>
+        <isDetectedBy rdf:resource="https://github.com/tumelomodise/LFTDO#TheftDetectionSystem"/>
+        <isRecordedIn rdf:resource="https://github.com/tumelomodise/LFTDO#Database001"/>
         <isSupportedBy rdf:resource="https://github.com/tumelomodise/LFTDO#HighSpeedTheftIndicator"/>
-        <rdfs:label>HighSpeedTheftEvent</rdfs:label>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HighSpeedTheftEvent</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HighSpeedTheftEvent</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -29352,6 +29400,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasBaselineStepCountUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count</hasBaselineStepCountUoM>
         <hasBehaviourStateBaselineValues rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</hasBehaviourStateBaselineValues>
         <hasBehaviourStateContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</hasBehaviourStateContext>
+        <hasBehaviourStateDeviation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</hasBehaviourStateDeviation>
         <hasDurationBaseline rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">150</hasDurationBaseline>
         <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">km/h</hasUoM>
         <isOutsideGeofence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isOutsideGeofence>
@@ -29384,6 +29433,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasBaselineStepCountUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count</hasBaselineStepCountUoM>
         <hasBehaviourStateBaselineValues rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</hasBehaviourStateBaselineValues>
         <hasBehaviourStateContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</hasBehaviourStateContext>
+        <hasBehaviourStateDeviation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</hasBehaviourStateDeviation>
         <hasDurationBaseline rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4000</hasDurationBaseline>
         <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">km/h</hasUoM>
         <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">m/s</hasUoM>
@@ -29438,6 +29488,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasBaselineStepCountUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count</hasBaselineStepCountUoM>
         <hasBehaviourStateBaselineValues rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.8</hasBehaviourStateBaselineValues>
         <hasBehaviourStateContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</hasBehaviourStateContext>
+        <hasBehaviourStateDeviation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30</hasBehaviourStateDeviation>
         <hasDurationBaseline rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1800</hasDurationBaseline>
         <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">km/h</hasUoM>
         <isOutsideGeofence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isOutsideGeofence>
@@ -29455,6 +29506,8 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasBaseLineHeadingDirectionUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">degrees</hasBaseLineHeadingDirectionUoM>
         <hasBaseLineSignalStrength rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-100</hasBaseLineSignalStrength>
         <hasBaseLineSignalStrengthUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dBm</hasBaseLineSignalStrengthUoM>
+        <hasBaseLineTemp rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">39.7</hasBaseLineTemp>
+        <hasBaseLineTempUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Celsius</hasBaseLineTempUoM>
         <hasBaseLineType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Average</hasBaseLineType>
         <hasBaselinePosture rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15</hasBaselinePosture>
         <hasBaselinePostureUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">degrees</hasBaselinePostureUoM>
@@ -29462,6 +29515,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasBaselineStepCountUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count</hasBaselineStepCountUoM>
         <hasBehaviourStateBaselineValues rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</hasBehaviourStateBaselineValues>
         <hasBehaviourStateContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</hasBehaviourStateContext>
+        <hasBehaviourStateDeviation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20</hasBehaviourStateDeviation>
         <hasDurationBaseline rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">150</hasDurationBaseline>
         <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">m/s</hasUoM>
         <isOutsideGeofence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isOutsideGeofence>
@@ -29503,6 +29557,8 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasBaseLineHeadingDirectionUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">degrees</hasBaseLineHeadingDirectionUoM>
         <hasBaseLineSignalStrength rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-100</hasBaseLineSignalStrength>
         <hasBaseLineSignalStrengthUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dBm</hasBaseLineSignalStrengthUoM>
+        <hasBaseLineTemp rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">39.7</hasBaseLineTemp>
+        <hasBaseLineTempUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Celsius</hasBaseLineTempUoM>
         <hasBaseLineType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maximum Normal</hasBaseLineType>
         <hasBaselinePosture rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0</hasBaselinePosture>
         <hasBaselinePostureUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">degrees</hasBaselinePostureUoM>
@@ -29510,6 +29566,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasBaselineStepCountUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count</hasBaselineStepCountUoM>
         <hasBehaviourStateBaselineValues rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6</hasBehaviourStateBaselineValues>
         <hasBehaviourStateContext rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</hasBehaviourStateContext>
+        <hasBehaviourStateDeviation rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20</hasBehaviourStateDeviation>
         <hasDurationBaseline rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">300</hasDurationBaseline>
         <hasUoM rdf:datatype="http://www.w3.org/2001/XMLSchema#string">m/s</hasUoM>
         <isOutsideGeofence rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isOutsideGeofence>
@@ -29789,10 +29846,13 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#Sheep"/>
         <exhibits rdf:resource="https://github.com/tumelomodise/LFTDO#SheepResting001"/>
         <hasCurrentLocation rdf:resource="https://github.com/tumelomodise/LFTDO#TUTFarmLakeLocation1"/>
+        <isAttachedToDevice rdf:resource="https://github.com/tumelomodise/LFTDO#SheepTrackerCollar001"/>
         <isLocatedAtFarm rdf:resource="https://github.com/tumelomodise/LFTDO#Farm001"/>
+        <isOwnedByFarmer rdf:resource="https://github.com/tumelomodise/LFTDO#Farmer001"/>
         <hasAnimalID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sheep001</hasAnimalID>
         <hasBreed rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dorper</hasBreed>
         <hasSpecies rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sheep</hasSpecies>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sheep001</rdfs:comment>
         <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sheep001</rdfs:label>
     </owl:NamedIndividual>
     
@@ -34262,6 +34322,25 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
     
 
 
+    <!-- https://github.com/tumelomodise/LFTDO#SheepStatusUpdate001 -->
+
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#SheepStatusUpdate001">
+        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#StatusUpdateEvent"/>
+        <isCurrentStatusOf rdf:resource="https://github.com/tumelomodise/LFTDO#Sheep001"/>
+        <isStoredIn rdf:resource="https://github.com/tumelomodise/LFTDO#Database001"/>
+        <isValidatedBy rdf:resource="https://github.com/tumelomodise/LFTDO#Farmer001"/>
+        <statusInitiatedBy rdf:resource="https://github.com/tumelomodise/LFTDO#NormalSheepRestingState"/>
+        <updatesUI rdf:resource="https://github.com/tumelomodise/LFTDO#SoftwareApp001"/>
+        <hasEventDateTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-02-15T13:06:00</hasEventDateTime>
+        <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pending</hasStatus>
+        <hasUpdateFrequency rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Near-Real-time (60s)</hasUpdateFrequency>
+        <isResolved rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isResolved>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SheepStatusUpdate001</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SheepStatusUpdate001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://github.com/tumelomodise/LFTDO#SheepStatusUpdate002 -->
 
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#SheepStatusUpdate002">
@@ -36052,6 +36131,12 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <isResolved rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isResolved>
         <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SheepStatusUpdate100</rdfs:label>
     </owl:NamedIndividual>
+    
+
+
+    <!-- https://github.com/tumelomodise/LFTDO#SheepTrackerCollar001 -->
+
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#SheepTrackerCollar001"/>
     
 
 
@@ -39987,20 +40072,6 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
     
 
 
-    <!-- https://github.com/tumelomodise/LFTDO#UnsualGoatMovement -->
-
-    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#UnsualGoatMovement">
-        <rdf:type rdf:resource="https://github.com/tumelomodise/LFTDO#BehaviourState"/>
-        <isCharacterisedBy rdf:resource="https://github.com/tumelomodise/LFTDO#HighGoatBehaviourTheftIndicator001"/>
-        <isCurrentBehaviourStateOf rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazing"/>
-        <isTransitionedFrom rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazingState1"/>
-        <hasBehaviourStateContext>NightTime</hasBehaviourStateContext>
-        <rdfs:comment>UnsualGoatMovement</rdfs:comment>
-        <rdfs:label>UnsualGoatMovement</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://github.com/tumelomodise/LFTDO#UnusualCowGrazingMovement -->
 
     <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#UnusualCowGrazingMovement">
@@ -40020,6 +40091,16 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
         <hasBehaviourStateContext>DayTime</hasBehaviourStateContext>
         <rdfs:comment>UnusualCowMovement001</rdfs:comment>
         <rdfs:label>UnusualCowMovement001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://github.com/tumelomodise/LFTDO#UnusualGoatMovement -->
+
+    <owl:NamedIndividual rdf:about="https://github.com/tumelomodise/LFTDO#UnusualGoatMovement">
+        <hasBehaviourStateContext>NightTime</hasBehaviourStateContext>
+        <rdfs:comment>UnusualGoatMovement</rdfs:comment>
+        <rdfs:label>UnusualGoatMovement</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -40504,6 +40585,12 @@ Main Entities:
     <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#restricted">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#goat">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#grazing">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
@@ -40520,9 +40607,6 @@ Main Entities:
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs">
-        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
-    </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#g">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv">
@@ -44558,13 +44642,10 @@ Main Entities:
                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                 <rdf:first>
                     <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
-                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#subtract"/>
-                        <swrl:arguments rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1"/>
-                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp"/>
-                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#bv"/>
-                        </swrl:arguments>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasComponent"/>
+                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#dev"/>
+                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#sensorComp"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest>
@@ -44577,11 +44658,11 @@ Main Entities:
                                 <swrl:arguments>
                                     <rdf:Description>
                                         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                        <rdf:first rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result3"/>
+                                        <rdf:first rdf:resource="https://github.com/tumelomodise/LFTDO#speedDifPercentage"/>
                                         <rdf:rest>
                                             <rdf:Description>
                                                 <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                <rdf:first rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result2"/>
+                                                <rdf:first rdf:resource="https://github.com/tumelomodise/LFTDO#speedFraction"/>
                                                 <rdf:rest>
                                                     <rdf:Description>
                                                         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
@@ -44600,10 +44681,10 @@ Main Entities:
                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                                 <rdf:first>
                                     <rdf:Description>
-                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasSpeed"/>
-                                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
-                                        <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp"/>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#generatesData"/>
+                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#sensorComp"/>
+                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#sensorData"/>
                                     </rdf:Description>
                                 </rdf:first>
                                 <rdf:rest>
@@ -44612,8 +44693,8 @@ Main Entities:
                                         <rdf:first>
                                             <rdf:Description>
                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                                                <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#Grazing"/>
-                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#g"/>
+                                                <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazingState"/>
+                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#normalState"/>
                                             </rdf:Description>
                                         </rdf:first>
                                         <rdf:rest>
@@ -44621,10 +44702,10 @@ Main Entities:
                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                                                 <rdf:first>
                                                     <rdf:Description>
-                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
-                                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasCurrentBehaviourState"/>
-                                                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#g"/>
-                                                        <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasBehaviourStateBaselineValues"/>
+                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#normalState"/>
+                                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#baseV"/>
                                                     </rdf:Description>
                                                 </rdf:first>
                                                 <rdf:rest>
@@ -44632,13 +44713,10 @@ Main Entities:
                                                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                                                         <rdf:first>
                                                             <rdf:Description>
-                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
-                                                                <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#divide"/>
-                                                                <swrl:arguments rdf:parseType="Collection">
-                                                                    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result2"/>
-                                                                    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1"/>
-                                                                    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp"/>
-                                                                </swrl:arguments>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#exhibits"/>
+                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#goat"/>
+                                                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#grazing"/>
                                                             </rdf:Description>
                                                         </rdf:first>
                                                         <rdf:rest>
@@ -44646,9 +44724,10 @@ Main Entities:
                                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                                                                 <rdf:first>
                                                                     <rdf:Description>
-                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                                                                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazingState"/>
-                                                                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#isAttachedToDevice"/>
+                                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#goat"/>
+                                                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#dev"/>
                                                                     </rdf:Description>
                                                                 </rdf:first>
                                                                 <rdf:rest>
@@ -44656,10 +44735,10 @@ Main Entities:
                                                                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                                                                         <rdf:first>
                                                                             <rdf:Description>
-                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasBehaviourStateDeviation"/>
-                                                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
-                                                                                <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv"/>
+                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasCurrentBehaviourState"/>
+                                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#grazing"/>
+                                                                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#normalState"/>
                                                                             </rdf:Description>
                                                                         </rdf:first>
                                                                         <rdf:rest>
@@ -44667,12 +44746,9 @@ Main Entities:
                                                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                                                                                 <rdf:first>
                                                                                     <rdf:Description>
-                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
-                                                                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
-                                                                                        <swrl:arguments rdf:parseType="Collection">
-                                                                                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result3"/>
-                                                                                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv"/>
-                                                                                        </swrl:arguments>
+                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                                                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#Livestock"/>
+                                                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#goat"/>
                                                                                     </rdf:Description>
                                                                                 </rdf:first>
                                                                                 <rdf:rest>
@@ -44680,10 +44756,9 @@ Main Entities:
                                                                                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                                                                                         <rdf:first>
                                                                                             <rdf:Description>
-                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
-                                                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#exhibits"/>
-                                                                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ls"/>
-                                                                                                <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#g"/>
+                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                                                                <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#Grazing"/>
+                                                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#grazing"/>
                                                                                             </rdf:Description>
                                                                                         </rdf:first>
                                                                                         <rdf:rest>
@@ -44691,9 +44766,12 @@ Main Entities:
                                                                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                                                                                                 <rdf:first>
                                                                                                     <rdf:Description>
-                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                                                                                                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#Livestock"/>
-                                                                                                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ls"/>
+                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
+                                                                                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                                                                                                        <swrl:arguments rdf:parseType="Collection">
+                                                                                                            <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#speedDifPercentage"/>
+                                                                                                            <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#baseDiv"/>
+                                                                                                        </swrl:arguments>
                                                                                                     </rdf:Description>
                                                                                                 </rdf:first>
                                                                                                 <rdf:rest>
@@ -44702,12 +44780,106 @@ Main Entities:
                                                                                                         <rdf:first>
                                                                                                             <rdf:Description>
                                                                                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                                                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasBehaviourStateBaselineValues"/>
-                                                                                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
-                                                                                                                <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#bv"/>
+                                                                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasUoM"/>
+                                                                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#sensorData"/>
+                                                                                                                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">m/s</swrl:argument2>
                                                                                                             </rdf:Description>
                                                                                                         </rdf:first>
-                                                                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                                                                        <rdf:rest>
+                                                                                                            <rdf:Description>
+                                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                                                                <rdf:first>
+                                                                                                                    <rdf:Description>
+                                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                                                                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasValue"/>
+                                                                                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#sensorData"/>
+                                                                                                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#cSpeed"/>
+                                                                                                                    </rdf:Description>
+                                                                                                                </rdf:first>
+                                                                                                                <rdf:rest>
+                                                                                                                    <rdf:Description>
+                                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                                                                        <rdf:first>
+                                                                                                                            <rdf:Description>
+                                                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                                                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasBehaviourStateDeviation"/>
+                                                                                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#normalState"/>
+                                                                                                                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#baseDiv"/>
+                                                                                                                            </rdf:Description>
+                                                                                                                        </rdf:first>
+                                                                                                                        <rdf:rest>
+                                                                                                                            <rdf:Description>
+                                                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                                                                                <rdf:first>
+                                                                                                                                    <rdf:Description>
+                                                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                                                                                                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#Device"/>
+                                                                                                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#dev"/>
+                                                                                                                                    </rdf:Description>
+                                                                                                                                </rdf:first>
+                                                                                                                                <rdf:rest>
+                                                                                                                                    <rdf:Description>
+                                                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                                                                                        <rdf:first>
+                                                                                                                                            <rdf:Description>
+                                                                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
+                                                                                                                                                <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#subtract"/>
+                                                                                                                                                <swrl:arguments rdf:parseType="Collection">
+                                                                                                                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#speedDif"/>
+                                                                                                                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#cSpeed"/>
+                                                                                                                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#baseV"/>
+                                                                                                                                                </swrl:arguments>
+                                                                                                                                            </rdf:Description>
+                                                                                                                                        </rdf:first>
+                                                                                                                                        <rdf:rest>
+                                                                                                                                            <rdf:Description>
+                                                                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                                                                                                <rdf:first>
+                                                                                                                                                    <rdf:Description>
+                                                                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                                                                                                                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#Sensor"/>
+                                                                                                                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#sensorComp"/>
+                                                                                                                                                    </rdf:Description>
+                                                                                                                                                </rdf:first>
+                                                                                                                                                <rdf:rest>
+                                                                                                                                                    <rdf:Description>
+                                                                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                                                                                                        <rdf:first>
+                                                                                                                                                            <rdf:Description>
+                                                                                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
+                                                                                                                                                                <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#divide"/>
+                                                                                                                                                                <swrl:arguments rdf:parseType="Collection">
+                                                                                                                                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#speedFraction"/>
+                                                                                                                                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#speedDif"/>
+                                                                                                                                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#baseV"/>
+                                                                                                                                                                </swrl:arguments>
+                                                                                                                                                            </rdf:Description>
+                                                                                                                                                        </rdf:first>
+                                                                                                                                                        <rdf:rest>
+                                                                                                                                                            <rdf:Description>
+                                                                                                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                                                                                                                <rdf:first>
+                                                                                                                                                                    <rdf:Description>
+                                                                                                                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                                                                                                                                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#SensorData"/>
+                                                                                                                                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#sensorData"/>
+                                                                                                                                                                    </rdf:Description>
+                                                                                                                                                                </rdf:first>
+                                                                                                                                                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                                                                                                                            </rdf:Description>
+                                                                                                                                                        </rdf:rest>
+                                                                                                                                                    </rdf:Description>
+                                                                                                                                                </rdf:rest>
+                                                                                                                                            </rdf:Description>
+                                                                                                                                        </rdf:rest>
+                                                                                                                                    </rdf:Description>
+                                                                                                                                </rdf:rest>
+                                                                                                                            </rdf:Description>
+                                                                                                                        </rdf:rest>
+                                                                                                                    </rdf:Description>
+                                                                                                                </rdf:rest>
+                                                                                                            </rdf:Description>
+                                                                                                        </rdf:rest>
                                                                                                     </rdf:Description>
                                                                                                 </rdf:rest>
                                                                                             </rdf:Description>
@@ -44737,10 +44909,10 @@ Main Entities:
                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
                 <rdf:first>
                     <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#inferredByRule"/>
-                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#UnsualGoatMovement"/>
-                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RL_GOAT_ANOMALY_TRANSITION</swrl:argument2>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#isCharacterisedBy"/>
+                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#UnusualGoatMovement"/>
+                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#HighSpeedTheftIndicator"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest>
@@ -44749,12 +44921,77 @@ Main Entities:
                         <rdf:first>
                             <rdf:Description>
                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
-                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#transitionsTo"/>
-                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
-                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#UnsualGoatMovement"/>
+                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#affectsLivestock"/>
+                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#HighSpeedTheftEvent"/>
+                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#goat"/>
                             </rdf:Description>
                         </rdf:first>
-                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#inferredByRule"/>
+                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#UnusualGoatMovement"/>
+                                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RL_GOAT_ANOMALY_TRANSITION</swrl:argument2>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasSystemStatus"/>
+                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#dev"/>
+                                                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unusual goat movement: speed above baseline</swrl:argument2>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#isSupportedBy"/>
+                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#HighSpeedTheftIndicator"/>
+                                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#HighSpeedTheftEvent"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#triggers"/>
+                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#UnusualGoatMovement"/>
+                                                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#HighSpeedTheftEvent"/>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                        <rdf:rest>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                <rdf:first>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#transitionsTo"/>
+                                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#normalState"/>
+                                                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#UnusualGoatMovement"/>
+                                                                    </rdf:Description>
+                                                                </rdf:first>
+                                                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                            </rdf:Description>
+                                                        </rdf:rest>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
                     </rdf:Description>
                 </rdf:rest>
             </rdf:Description>
@@ -44902,7 +45139,7 @@ Main Entities:
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#transitionsTo"/>
                         <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
-                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#UnsualGoatMovement"/>
+                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#UnusualGoatMovement"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest>
@@ -44912,7 +45149,7 @@ Main Entities:
                             <rdf:Description>
                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
                                 <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#inferredByRule"/>
-                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#UnsualGoatMovement"/>
+                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#UnusualGoatMovement"/>
                                 <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RL_STATE_ABNORMAL_TRANSITION</swrl:argument2>
                             </rdf:Description>
                         </rdf:first>

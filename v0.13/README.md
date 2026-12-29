@@ -222,6 +222,7 @@ All eight Competency Questions are implemented as SPARQL queries. See `v0.13/SPA
 | v0.03 | 27 SWRL rules + primitive classes complete | Partial | ~12,000 |
 | v0.04 | Initial ABox (Scenarios 1 to 2) + Annotation Assertions | 100% | ~14,000 |
 | v0.05–v0.11 | Iterative OOPS! maintenance cycles + ABox expansion | 100% | Incremental |
+| v0.12 | Cellfie ABox loading (1,999 individuals) + full CQ validation | 100% | 22,589 |
 | **v0.13** | **Final: 2,011 individuals (Cellfie), full CQ validation (Snap SPARQL over Pellet), OOPS! P05/P19/P20/P08 fixes** | **No critical pitfalls (P11, P13, P22 remain)** | **22,769** |
 ---
 

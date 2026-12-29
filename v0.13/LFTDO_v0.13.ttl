@@ -71,7 +71,7 @@ The aim is to assist with the early detection of livestock theft by providing a 
 4.The people involved in livestock farming include farmers, extended-farmer officers, law enforcement agencies, and veterinarians.
 5.A variety of events occurs in a farming area such as livestock theft   
 LFTDO standardizes the data structures, integration, and knowledge representation of livestock farming by defining the concepts, entities, relationships, and rules governing them. The ontology should be able to reason livestock behaviour patterns and environmental conditions data provided to infer the possibility of livestock theft to alert livestock farmers and other stakeholders."""^^xsd:string ;
-    owl:versionIRI <https://github.com/tumelomodise/LFTDO/v0.13> ;
+    owl:versionIRI <https://github.com/tumelomodise/LFTDO/tree/main/v0.13> ;
     owl:versionInfo 13 .
 
 :AbnormalBodyTemperature a owl:Class ;

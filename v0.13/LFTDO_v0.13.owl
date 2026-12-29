@@ -16,7 +16,7 @@
      xmlns:LFTDO3="http://www.semanticweb.org/209332175/ontologies/2024/LFTDO#"
      xmlns:LFTDO4="https://github.com/tumelomodise/LFTDO#">
     <owl:Ontology rdf:about="https://github.com/tumelomodise/LFTDO">
-        <owl:versionIRI rdf:resource="https://github.com/tumelomodise/LFTDO/v0.13"/>
+        <owl:versionIRI rdf:resource="https://github.com/tumelomodise/LFTDO/tree/main/v0.13"/>
         <terms:license>https://creativecommons.org/licenses/by/4.0/</terms:license>
         <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Livestock Farming Theft Detection Ontology(LFTDO)
 Author: Tumelo Modise, 209332175,Date : 13 September 2023,

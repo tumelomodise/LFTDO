@@ -2,7 +2,7 @@
 
 [![WIDOCO](https://img.shields.io/badge/Documentation-WIDOCO-blue)](WIDOCO/index-en.html)
 [![OWL 2 DL](https://img.shields.io/badge/OWL-2%20DL%20(SROIQ(D))-1F4E79)](https://www.w3.org/TR/owl2-profiles/)
-[![OOPS! TOQS](https://img.shields.io/badge/OOPS!%20TOQS-100%25-brightgreen)](https://oops.linkeddata.es/)
+[![OOPS!](https://img.shields.io/badge/OOPS!-no%20critical%20pitfalls-brightgreen)](https://oops.linkeddata.es/)
 [![License](https://img.shields.io/badge/License-CC%20BY%204.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 [![Protégé](https://img.shields.io/badge/Developed%20with-Protégé%205.5.0-orange)](https://protege.stanford.edu/)
 [![Reasoner](https://img.shields.io/badge/Reasoner-Pellet%20%7C%20HermiT-purple)](https://github.com/stardog-union/pellet)
@@ -42,9 +42,10 @@ LFTDO/
 │       └── Scenario1_2/
 ├── ...
 ├── v0.12/
-│   ├── README.md               ← v0.12 current release
-│   ├── LFTDO_v0.12.owl         ← Final production OWL file
-│   ├── LFTDO_v0.12.ttl         ← Turtle serialisation
+├── v0.13/
+│   ├── README.md               ← v0.13 current release
+│   ├── LFTDO_v0.13.owl         ← Final production OWL file
+│   ├── LFTDO_v0.13.ttl         ← Turtle serialisation
 │   ├── ABox/
 │   │   ├── Cellfie/
 │   │   │   ├── 1_Sheep_SensorData_LoadData.xls
@@ -104,19 +105,20 @@ LFTDO/
 
 | Attribute | Value |
 |---|---|
-| **Current Version** | v0.12 |
+| **Current Version** | v0.13 |
 | **OWL Profile** | OWL 2 DL (SROIQ(D)) |
 | **Reasoner** | Pellet (primary) \| HermiT (secondary validation) |
-| **Total Axioms** | 22,586 (15,884 logical, 2,386 Declaration,4,316 Annotation) |
+| **Total Axioms** | 22,769 (15,967 logical, 2,398 declaration, 4,404 annotation) |
 | **Classes** | 105 |
-| **Object Properties** | 108 |
-| **Data Properties** | 174 |
+| **Object Properties** | 107 (Protégé shows 108, as it also counts owl:topObjectProperty) |
+| **Data Properties** | 173 (Protégé shows 174, as it also counts owl:topDataProperty) |
 | **SWRL Rules** | 27 |
-| **ABox Individuals** | 1,865 (initial) \| 2,000+ (Cellfie scale) |
-| **Annotation Assertions** | 4,316 |
-| **ObjectProperty Assertions** | 4,768 |
-| **DataProperty Assertions** | 7,852 |
-| **OOPS! TOQS** | 100% (all 40 pitfall categories: zero pitfalls) |
+| **ABox Individuals** | 2,011 (after Cellfie loading) |
+| **Annotation Assertions** | 4,404 |
+| **Class Assertions** | 2,015 |
+| **ObjectProperty Assertions** | 4,786 |
+| **DataProperty Assertions** | 7,910 |
+| **OOPS! (v0.13)** | No critical pitfalls. Remaining: P11 missing domain/range (important, 32), P13 inverse not declared (minor, 27), P22 naming conventions (minor). Scanned on the TBox/RBox copy, as the full file exceeds the online scanner's limit |
 | **Development Tools** | Protégé 5.5.0 \| Cellfie plugin \| OOPS! v3.0 |
 | **Namespace Prefix** | `LFTDO:` |
 
@@ -126,7 +128,7 @@ LFTDO/
 
 - **Two-subdomain architecture:** Livestock Management & Environment (contextual baseline) and Livestock Theft Detection (detection logic)
 - **27 SWRL rules** across 6 functional groups: Theft Detection (10), Health Anomaly (4), Escape Detection (6), Environmental Context (3), Normal Baseline (2), Abnormal State & System Integrity (2)
-- **Species-specific fever thresholds:** Cattle (≥39.4°C), Sheep (≥40.0°C), Goat (≥39.7°C) prevents health-based false alarms
+- **Fever classes:** CattleWithFever, SheepWithFever and GoatWithFever (body temperature > 39.3 °C for all three species in v0.13) record a health explanation alongside theft indicators
 - **Four-directional geofence monitoring** via GPS latitude/longitude boundary rules
 - **False-alarm reduction** through health disambiguation and environmental contextualisation
 - **Forensic readiness** via SPARQL temporal path queries (CQ5) and TheftEvent audit trail
@@ -148,12 +150,15 @@ Provides the detection logic: `NormalState`, `AbnormalState`, `TheftIndicator`, 
 
 ```
 Livestock
-  └─ exhibitsBehaviour ──► Behaviour
-       └─ hasCurrentState ──► BehaviourState
-            └─ transitionStateTo ──► AbnormalState      ← SWRL fires
-                 └─ indicates ──► TheftIndicator
-                      └─ causedTheftEvent ──► TheftEvent
-                           └─ notifies ──► Participant
+  └─ exhibits ──► Behaviour
+       └─ hasCurrentBehaviourState ──► NormalState
+            └─ transitionsTo ──► AbnormalState      ← SWRL fires
+                 ├─ isCharacterisedBy ──► TheftIndicator
+                 └─ triggers ──► TheftEvent
+                      └─ isSupportedBy ──► TheftIndicator
+                           └─ isDetectedBy ──► DetectionMethod
+                                └─ isImplementedBy ──► SoftwareApplication
+                                     └─ notifies ──► Participant
 ```
 
 ---
@@ -180,7 +185,7 @@ File pair structure:
 ```
 
 **Steps:**
-1. Open Protégé 5.5.0 with `LFTDO_v0.12.owl` loaded
+1. Open Protégé 5.5.0 with `LFTDO_v0.13.owl` loaded
 2. Go to `Tools > Cellfie`
 3. Click `Open Spreadsheet` → select `.xls` file
 4. Click `Load Rule File` → select matching `.json` file
@@ -192,7 +197,7 @@ File pair structure:
 
 ## SPARQL Queries (CQ1 to CQ8)
 
-All eight Competency Questions are implemented as SPARQL queries. See `v0.12/SPARQL/CQ1_CQ8_Queries.sparql`.
+All eight Competency Questions are implemented as SPARQL queries. See `v0.13/SPARQL/CQ1_CQ8_Queries.sparql`.
 
 | CQ | Purpose |
 |---|---|
@@ -217,7 +222,8 @@ All eight Competency Questions are implemented as SPARQL queries. See `v0.12/SPA
 | v0.03 | 27 SWRL rules + primitive classes complete | Partial | ~12,000 |
 | v0.04 | Initial ABox (Scenarios 1 to 2) + Annotation Assertions | 100% | ~14,000 |
 | v0.05–v0.11 | Iterative OOPS! maintenance cycles + ABox expansion | 100% | Incremental |
-| **v0.12** | **Final : 2,000+ individuals (Cellfie) + full CQ validation** | **100%** | **22,586** |
+| v0.12 | Cellfie ABox loading (1,999 individuals) + full CQ validation | 100% | 22,589 |
+| **v0.13** | **Final: 2,011 individuals (Cellfie), full CQ validation (Snap SPARQL over Pellet), OOPS! P05/P19/P20/P08 fixes** | **No critical pitfalls (P11, P13, P22 remain)** | **22,769** |
 ---
 
 ## LLM Evaluation
@@ -248,7 +254,7 @@ The Onto-AIoTA and LFTDO artefacts were evaluated by five LLM agents - **ChatGPT
   author    = {Tumelo Modise},
   school    = {Tshwane University of Technology (TUT)},
   year      = {2026},
-  note      = {LFTDO v0.12. Available at: 
+  note      = {LFTDO v0.13. Available at: 
                https://github.com/tumelomodise/LFTDO}
 }
 ```

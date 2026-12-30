@@ -61,7 +61,14 @@ LFTDO/
 │   │       ├── RL_FENCE_BREACH_THEFT_SIGNAL.json
 │   │       └── [additional files]
 │   ├── SPARQL/
-│   │   └── CQ1_CQ8_Queries.sparql
+│   │   ├── CQ1.SQL
+│   │   ├── CQ2.SQL
+│   │   ├── CQ3.SQL
+│   │   ├── CQ4.SQL
+│   │   ├── CQ5.SQL
+│   │   ├── CQ6.SQL
+│   │   ├── CQ7.SQL
+│   │   └── CQ8.SQL
 │   └── docs/
 │       └── /index-en.html
 ├── evaluation/

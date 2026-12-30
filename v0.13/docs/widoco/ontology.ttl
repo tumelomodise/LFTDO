@@ -32241,6 +32241,12 @@ Main Entities:
 
 <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#baseTemp> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
+:Loc rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:t rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:v rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
 :cattle rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
 :Grazing00 rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
@@ -32283,198 +32289,19 @@ Main Entities:
 
 :running rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
-<http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+:result1 rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
-<http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+:sp rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
-<http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#bv> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+:bv rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
-<http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result3> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+:result3 rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
-<http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result2> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+:result2 rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
-<http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+:ggs rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
-<http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
-
-[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
-   rdfs:comment "" ;
-   rdfs:label "RL_PROLONGED_RESTING_DEVIATION_POSTURE" ;
-   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
-   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Livestock ;
-                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#s>
-                                                     ] ;
-                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> :Sensor ;
-                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorComp>
-                                                                ] ;
-                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                                             <http://www.w3.org/2003/11/swrl#classPredicate> :SensorData ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorData>
-                                                                           ] ;
-                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasDurationBaseline ;
-                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState> ;
-                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#baseDuration>
-                                                                                      ] ;
-                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasComponent ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dev> ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorComp>
-                                                                                                 ] ;
-                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                                              <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasValue ;
-                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorData> ;
-                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#PosturalOrientation>
-                                                                                                            ] ;
-                                                                                                  rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                             rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                                                         <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasDuration ;
-                                                                                                                         <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#resting> ;
-                                                                                                                         <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#Duration>
-                                                                                                                       ] ;
-                                                                                                             rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                        rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                                                                                                    <http://www.w3.org/2003/11/swrl#classPredicate> :Device ;
-                                                                                                                                    <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dev>
-                                                                                                                                  ] ;
-                                                                                                                        rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                   rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                                                                                               <http://www.w3.org/2003/11/swrl#propertyPredicate> :generatesData ;
-                                                                                                                                               <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorComp> ;
-                                                                                                                                               <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorData>
-                                                                                                                                             ] ;
-                                                                                                                                   rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                              rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                                                                                          <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasUoM ;
-                                                                                                                                                          <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorData> ;
-                                                                                                                                                          <http://www.w3.org/2003/11/swrl#argument2> "degrees"
-                                                                                                                                                        ] ;
-                                                                                                                                              rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                         rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                                                                                                                     <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasCurrentBehaviourState ;
-                                                                                                                                                                     <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#resting> ;
-                                                                                                                                                                     <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState>
-                                                                                                                                                                   ] ;
-                                                                                                                                                         rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                    rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#propertyPredicate> :exhibits ;
-                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#s> ;
-                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#resting>
-                                                                                                                                                                              ] ;
-                                                                                                                                                                    rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                               rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                                                                                                                                                           <http://www.w3.org/2003/11/swrl#classPredicate> :Behaviour ;
-                                                                                                                                                                                           <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#resting>
-                                                                                                                                                                                         ] ;
-                                                                                                                                                                               rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                                          rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
-                                                                                                                                                                                                      <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
-                                                                                                                                                                                                      <http://www.w3.org/2003/11/swrl#arguments> ( <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#PosturalOrientation>
-                                                                                                                                                                                                                                                   <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#basePosturalOrientation>
-                                                                                                                                                                                                                                                 )
-                                                                                                                                                                                                    ] ;
-                                                                                                                                                                                          rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                                                     rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                                                                                                                                                                                 <http://www.w3.org/2003/11/swrl#classPredicate> :BehaviourState ;
-                                                                                                                                                                                                                 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState>
-                                                                                                                                                                                                               ] ;
-                                                                                                                                                                                                     rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                                                                rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
-                                                                                                                                                                                                                            <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
-                                                                                                                                                                                                                            <http://www.w3.org/2003/11/swrl#arguments> ( <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#Duration>
-                                                                                                                                                                                                                                                                         <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#baseDuration>
-                                                                                                                                                                                                                                                                       )
-                                                                                                                                                                                                                          ] ;
-                                                                                                                                                                                                                rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                                                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                                                                                                                                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasBehaviourStateContext ;
-                                                                                                                                                                                                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState> ;
-                                                                                                                                                                                                                                       <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#context>
-                                                                                                                                                                                                                                     ] ;
-                                                                                                                                                                                                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                                                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                                                                                                                                                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :isAttachedToDevice ;
-                                                                                                                                                                                                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#s> ;
-                                                                                                                                                                                                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dev>
-                                                                                                                                                                                                                                                ] ;
-                                                                                                                                                                                                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                                                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                                                                                                                                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasBaselinePosture ;
-                                                                                                                                                                                                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState> ;
-                                                                                                                                                                                                                                                             <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#basePosturalOrientation>
-                                                                                                                                                                                                                                                           ] ;
-                                                                                                                                                                                                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                                                                                                                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                                                                                                                                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :isOutsideGeofence ;
-                                                                                                                                                                                                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#s> ;
-                                                                                                                                                                                                                                                                        <http://www.w3.org/2003/11/swrl#argument2> "false"^^xsd:boolean
-                                                                                                                                                                                                                                                                      ] ;
-                                                                                                                                                                                                                                                            rdf:rest rdf:nil
-                                                                                                                                                                                                                                                          ]
-                                                                                                                                                                                                                                               ]
-                                                                                                                                                                                                                                    ]
-                                                                                                                                                                                                                         ]
-                                                                                                                                                                                                              ]
-                                                                                                                                                                                                   ]
-                                                                                                                                                                                        ]
-                                                                                                                                                                             ]
-                                                                                                                                                                  ]
-                                                                                                                                                       ]
-                                                                                                                                            ]
-                                                                                                                                 ]
-                                                                                                                      ]
-                                                                                                           ]
-                                                                                                ]
-                                                                                     ]
-                                                                          ]
-                                                               ]
-                                                    ]
-                                         ] ;
-   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasBehaviourStateContext ;
-                                                       <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
-                                                       <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#context>
-                                                     ] ;
-                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :transitionsTo ;
-                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState> ;
-                                                                  <http://www.w3.org/2003/11/swrl#argument2> :UnusualRestingState
-                                                                ] ;
-                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasHealthIndicator ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument2> :LethargyIndicator
-                                                                           ] ;
-                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :inferredByRule ;
-                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
-                                                                                        <http://www.w3.org/2003/11/swrl#argument2> "RL_PROLONGED_RESTING_DEVIATION_POSTURE"
-                                                                                      ] ;
-                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :triggers ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> :HighHealthAlertEvent
-                                                                                                 ] ;
-                                                                                       rdf:rest rdf:nil
-                                                                                     ]
-                                                                          ]
-                                                               ]
-                                                    ]
-                                         ]
- ] .
+:dv rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
 
 [ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
    rdfs:comment "Validates normal activity if duration and speed stay within the sheep's  wandering baseline." ;
@@ -34247,6 +34074,85 @@ Main Entities:
  ] .
 
 [ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Flags daytime temperatures (≥ 35°C) as \"Extreme Heat\" to provide context for high heart rates." ;
+   rdfs:label "RL_EXTREME_HEAT_CONTEXT" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Location ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :Loc
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasEnvValue ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :t ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :v
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :OccursAtLocation ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :t ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :Loc
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> :AmbientTemperature ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :t
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#arguments> [ rdf:type rdf:List ;
+                                                                                                                                                rdf:first :v ;
+                                                                                                                                                rdf:rest [ rdf:type rdf:List ;
+                                                                                                                                                           rdf:first 35 ;
+                                                                                                                                                           rdf:rest rdf:nil
+                                                                                                                                                         ]
+                                                                                                                                              ]
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasTemporalContext ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> :t ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> "DayTime"
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :ExtremeHeat ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :t
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :inferredByRule ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :HighEnvTheftIndicator001 ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> "RL_EXTREME_HEAT_CONTEXT"
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :isCharacterisedBy ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :DayAmbientTemp001 ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :HighEnvTheftIndicator001
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> :ExtremeDayTimeHeat ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :t
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
    rdfs:comment "Calculates the percentage deviation of current speed  vs. baseline. Triggers if it exceeds the set threshold." ;
    rdfs:label "RL_BEHAVIOUR_DEVIATION" ;
    rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
@@ -34940,18 +34846,18 @@ Main Entities:
    <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
                                                        <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#subtract> ;
-                                                       <http://www.w3.org/2003/11/swrl#arguments> ( <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1>
-                                                                                                    <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp>
-                                                                                                    <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#bv>
+                                                       <http://www.w3.org/2003/11/swrl#arguments> ( :result1
+                                                                                                    :sp
+                                                                                                    :bv
                                                                                                   )
                                                      ] ;
                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
                                                                   <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#multiply> ;
                                                                   <http://www.w3.org/2003/11/swrl#arguments> [ rdf:type rdf:List ;
-                                                                                                               rdf:first <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result3> ;
+                                                                                                               rdf:first :result3 ;
                                                                                                                rdf:rest [ rdf:type rdf:List ;
-                                                                                                                          rdf:first <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result2> ;
+                                                                                                                          rdf:first :result2 ;
                                                                                                                           rdf:rest [ rdf:type rdf:List ;
                                                                                                                                      rdf:first 100 ;
                                                                                                                                      rdf:rest rdf:nil
@@ -34962,40 +34868,40 @@ Main Entities:
                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
                                                                              <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasSpeed ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs> ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp>
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :ggs ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :sp
                                                                            ] ;
                                                                  rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                                                             rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
                                                                                         <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#divide> ;
-                                                                                        <http://www.w3.org/2003/11/swrl#arguments> ( <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result2>
-                                                                                                                                     <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1>
-                                                                                                                                     <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp>
+                                                                                        <http://www.w3.org/2003/11/swrl#arguments> ( :result2
+                                                                                                                                     :result1
+                                                                                                                                     :bv
                                                                                                                                    )
                                                                                       ] ;
                                                                             rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                                                                        rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
                                                                                                    <http://www.w3.org/2003/11/swrl#classPredicate> :GoatGrazingState ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs>
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :ggs
                                                                                                  ] ;
                                                                                        rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                                                                                   rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
                                                                                                               <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasBehaviourStateDeviation ;
-                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs> ;
-                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv>
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> :ggs ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> :dv
                                                                                                             ] ;
                                                                                                   rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                                                                                              rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
                                                                                                                          <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
-                                                                                                                         <http://www.w3.org/2003/11/swrl#arguments> ( <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result3>
-                                                                                                                                                                      <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv>
+                                                                                                                         <http://www.w3.org/2003/11/swrl#arguments> ( :result3
+                                                                                                                                                                      :dv
                                                                                                                                                                     )
                                                                                                                        ] ;
                                                                                                              rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                                                                                                         rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
                                                                                                                                     <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasBehaviourStateBaselineValues ;
-                                                                                                                                    <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs> ;
-                                                                                                                                    <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#bv>
+                                                                                                                                    <http://www.w3.org/2003/11/swrl#argument1> :ggs ;
+                                                                                                                                    <http://www.w3.org/2003/11/swrl#argument2> :bv
                                                                                                                                   ] ;
                                                                                                                         rdf:rest rdf:nil
                                                                                                                       ]
@@ -35009,7 +34915,7 @@ Main Entities:
    <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :transitionsTo ;
-                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :ggs ;
                                                        <http://www.w3.org/2003/11/swrl#argument2> :UnusualGoatMovement
                                                      ] ;
                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
@@ -35019,85 +34925,6 @@ Main Entities:
                                                                   <http://www.w3.org/2003/11/swrl#argument2> "RL_STATE_ABNORMAL_TRANSITION"
                                                                 ] ;
                                                       rdf:rest rdf:nil
-                                                    ]
-                                         ]
- ] .
-
-[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
-   rdfs:comment "Flags daytime temperatures (≥ 35°C) as \"Extreme Heat\" to provide context for high heart rates." ;
-   rdfs:label "RL_EXTREME_HEAT_CONTEXT" ;
-   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
-   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Location ;
-                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#Loc>
-                                                     ] ;
-                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasEnvValue ;
-                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t> ;
-                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#v>
-                                                                ] ;
-                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :OccursAtLocation ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t> ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#Loc>
-                                                                           ] ;
-                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> :AmbientTemperature ;
-                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t>
-                                                                                      ] ;
-                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ;
-                                                                                                   <http://www.w3.org/2003/11/swrl#arguments> [ rdf:type rdf:List ;
-                                                                                                                                                rdf:first <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#v> ;
-                                                                                                                                                rdf:rest [ rdf:type rdf:List ;
-                                                                                                                                                           rdf:first 35 ;
-                                                                                                                                                           rdf:rest rdf:nil
-                                                                                                                                                         ]
-                                                                                                                                              ]
-                                                                                                 ] ;
-                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                                                              <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasTemporalContext ;
-                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t> ;
-                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> "DayTime"
-                                                                                                            ] ;
-                                                                                                  rdf:rest rdf:nil
-                                                                                                ]
-                                                                                     ]
-                                                                          ]
-                                                               ]
-                                                    ]
-                                         ] ;
-   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :ExtremeHeat ;
-                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t>
-                                                     ] ;
-                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
-                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :inferredByRule ;
-                                                                  <http://www.w3.org/2003/11/swrl#argument1> :HighEnvTheftIndicator001 ;
-                                                                  <http://www.w3.org/2003/11/swrl#argument2> "RL_BEHAVIOUR_DEVIATION"
-                                                                ] ;
-                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
-                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :isCharacterisedBy ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument1> :DayAmbientTemp001 ;
-                                                                             <http://www.w3.org/2003/11/swrl#argument2> :HighEnvTheftIndicator001
-                                                                           ] ;
-                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
-                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
-                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> :ExtremeDayTimeHeat ;
-                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t>
-                                                                                      ] ;
-                                                                            rdf:rest rdf:nil
-                                                                          ]
-                                                               ]
                                                     ]
                                          ]
  ] .
@@ -35665,6 +35492,185 @@ Main Entities:
                                                                                         <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasHealthIndicator ;
                                                                                         <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
                                                                                         <http://www.w3.org/2003/11/swrl#argument2> :LethargyIndicator
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :triggers ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> :HighHealthAlertEvent
+                                                                                                 ] ;
+                                                                                       rdf:rest rdf:nil
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "RL_PROLONGED_RESTING_DEVIATION_POSTURE" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Livestock ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#s>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> :Sensor ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorComp>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#classPredicate> :SensorData ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorData>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasDurationBaseline ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#baseDuration>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasComponent ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dev> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorComp>
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasValue ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorData> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#PosturalOrientation>
+                                                                                                            ] ;
+                                                                                                  rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                             rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                                         <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasDuration ;
+                                                                                                                         <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#resting> ;
+                                                                                                                         <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#Duration>
+                                                                                                                       ] ;
+                                                                                                             rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                        rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                                                    <http://www.w3.org/2003/11/swrl#classPredicate> :Device ;
+                                                                                                                                    <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dev>
+                                                                                                                                  ] ;
+                                                                                                                        rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                   rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                                                               <http://www.w3.org/2003/11/swrl#propertyPredicate> :generatesData ;
+                                                                                                                                               <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorComp> ;
+                                                                                                                                               <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorData>
+                                                                                                                                             ] ;
+                                                                                                                                   rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                              rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                                                                          <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasUoM ;
+                                                                                                                                                          <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorData> ;
+                                                                                                                                                          <http://www.w3.org/2003/11/swrl#argument2> "degrees"
+                                                                                                                                                        ] ;
+                                                                                                                                              rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                         rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                                                                                     <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasCurrentBehaviourState ;
+                                                                                                                                                                     <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#resting> ;
+                                                                                                                                                                     <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState>
+                                                                                                                                                                   ] ;
+                                                                                                                                                         rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                    rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#propertyPredicate> :exhibits ;
+                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#s> ;
+                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#resting>
+                                                                                                                                                                              ] ;
+                                                                                                                                                                    rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                               rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                                                                                                           <http://www.w3.org/2003/11/swrl#classPredicate> :Behaviour ;
+                                                                                                                                                                                           <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#resting>
+                                                                                                                                                                                         ] ;
+                                                                                                                                                                               rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                                          rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                                                                                                                      <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
+                                                                                                                                                                                                      <http://www.w3.org/2003/11/swrl#arguments> ( <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#PosturalOrientation>
+                                                                                                                                                                                                                                                   <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#basePosturalOrientation>
+                                                                                                                                                                                                                                                 )
+                                                                                                                                                                                                    ] ;
+                                                                                                                                                                                          rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                                                     rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                                                                                                                                 <http://www.w3.org/2003/11/swrl#classPredicate> :BehaviourState ;
+                                                                                                                                                                                                                 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState>
+                                                                                                                                                                                                               ] ;
+                                                                                                                                                                                                     rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                                                                rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                                                                                                                                            <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
+                                                                                                                                                                                                                            <http://www.w3.org/2003/11/swrl#arguments> ( <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#Duration>
+                                                                                                                                                                                                                                                                         <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#baseDuration>
+                                                                                                                                                                                                                                                                       )
+                                                                                                                                                                                                                          ] ;
+                                                                                                                                                                                                                rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                                                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                                                                                                                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasBehaviourStateContext ;
+                                                                                                                                                                                                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState> ;
+                                                                                                                                                                                                                                       <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#context>
+                                                                                                                                                                                                                                     ] ;
+                                                                                                                                                                                                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                                                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                                                                                                                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :isAttachedToDevice ;
+                                                                                                                                                                                                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#s> ;
+                                                                                                                                                                                                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dev>
+                                                                                                                                                                                                                                                ] ;
+                                                                                                                                                                                                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                                                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                                                                                                                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasBaselinePosture ;
+                                                                                                                                                                                                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState> ;
+                                                                                                                                                                                                                                                             <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#basePosturalOrientation>
+                                                                                                                                                                                                                                                           ] ;
+                                                                                                                                                                                                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                                                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                                                                                                                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :isOutsideGeofence ;
+                                                                                                                                                                                                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#s> ;
+                                                                                                                                                                                                                                                                        <http://www.w3.org/2003/11/swrl#argument2> "false"^^xsd:boolean
+                                                                                                                                                                                                                                                                      ] ;
+                                                                                                                                                                                                                                                            rdf:rest rdf:nil
+                                                                                                                                                                                                                                                          ]
+                                                                                                                                                                                                                                               ]
+                                                                                                                                                                                                                                    ]
+                                                                                                                                                                                                                         ]
+                                                                                                                                                                                                              ]
+                                                                                                                                                                                                   ]
+                                                                                                                                                                                        ]
+                                                                                                                                                                             ]
+                                                                                                                                                                  ]
+                                                                                                                                                       ]
+                                                                                                                                            ]
+                                                                                                                                 ]
+                                                                                                                      ]
+                                                                                                           ]
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasBehaviourStateContext ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#context>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :transitionsTo ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#NormState> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :UnusualRestingState
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasHealthIndicator ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :LethargyIndicator
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :inferredByRule ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :UnusualRestingState ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> "RL_PROLONGED_RESTING_DEVIATION_POSTURE"
                                                                                       ] ;
                                                                             rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
                                                                                        rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;

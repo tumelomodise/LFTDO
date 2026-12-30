@@ -206,7 +206,7 @@ File pair structure:
 
 ## SPARQL Queries (CQ1 to CQ8)
 
-All eight Competency Questions are implemented as SPARQL queries. See `v0.13/SPARQL/CQ1_CQ8_Queries.sparql`.
+All eight Competency Questions are implemented as SPARQL queries. See `v0.13/SPARQL/`.
 
 | CQ | Purpose |
 |---|---|

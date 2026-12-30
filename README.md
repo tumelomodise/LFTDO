@@ -61,16 +61,18 @@ LFTDO/
 │   │       ├── RL_FENCE_BREACH_THEFT_SIGNAL.json
 │   │       └── [additional files]
 │   ├── SPARQL/
-│   │   ├── CQ1.SQL
-│   │   ├── CQ2.SQL
-│   │   ├── CQ3.SQL
-│   │   ├── CQ4.SQL
-│   │   ├── CQ5.SQL
-│   │   ├── CQ6.SQL
-│   │   ├── CQ7.SQL
-│   │   └── CQ8.SQL
+│   │   ├── CQ1.sql
+│   │   ├── CQ2.sql
+│   │   ├── CQ3.sql
+│   │   ├── CQ4.sql
+│   │   ├── CQ5.sql
+│   │   ├── CQ6.sql
+│   │   ├── CQ7.sql
+│   │   └── CQ8.sql
 │   └── docs/
-│       └── /index-en.html
+│       └── widoco/
+│           ├── index-en.html
+│           └── [additional files]
 ├── evaluation/
 │   ├── Section_A_LLM_Agent_Profiling_Onto-AIoTA_LFTDO.docx   ← Agent profiling questionnaire & responses
 │   ├── Section_B_Constructs_Assessment_FinalV0_01.docx        ← Constructs evaluation questionnaire & results

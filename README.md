@@ -1,6 +1,6 @@
 # LFTDO - Livestock Farming Theft Detection Ontology
 
-[![WIDOCO](https://github.com/tumelomodise/LFTDO/blob/main/v0.13/docs/widoco/index-en.html)
+[![WIDOCO](https://img.shields.io/badge/Documentation-WIDOCO-blue)](https://github.com/tumelomodise/LFTDO/blob/main/v0.13/docs/widoco/index-en.html)
 [![OWL 2 DL](https://img.shields.io/badge/OWL-2%20DL%20(SROIQ(D))-1F4E79)](https://www.w3.org/TR/owl2-profiles/)
 [![OOPS!](https://img.shields.io/badge/OOPS!-no%20critical%20pitfalls-brightgreen)](https://oops.linkeddata.es/)
 [![License](https://img.shields.io/badge/License-CC%20BY%204.0-blue)](https://creativecommons.org/licenses/by/4.0/)

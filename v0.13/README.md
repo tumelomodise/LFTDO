@@ -175,10 +175,10 @@ Livestock
 
 | # | Scenario | Species | SWRL Rules Triggered | Expected Output |
 |---|---|---|---|---|
-| 1 | Behavioural Anomaly Detection | Goat | RL_GOAT_ANOMALY_TRANSITION, RL_BEHAVIOUR_DEVIATION | HighRustlingTheftEvent |
-| 2 | Multi-Factor Complex Theft | Cattle | RL_COMPLEXTHEFT_CORRELATION, RL_CATTLEFEVER_DETECTION | ComplexTheftEvent |
-| 3 | Resting Behaviour Health Check | Sheep/Goat/Cattle | RL_PROLONGED_RESTING_DEVIATION_* | HealthAlertEvent (not TheftEvent) |
-| 4 | Sabotage / Device Tamper Detection | - | RL_DEVICE_SABOTAGE_CHECK, RL_SYSTEM_INTEGRITY_CHECK | SecurityBreachEvent |
+| 1 | Behavioural Anomaly Detection | Goat | RL_GOAT_ANOMALY_TRANSITION | HighSpeedTheftEvent  |
+| 2 | Multi-Factor Complex Theft | Cattle | RL_COMPLEXTHEFT_CORRELATION, RL_LIVESTOCK_FEVER_DETECTION  | ComplexTheftEvent001  |
+| 3 | Resting Behaviour Health Check | Sheep/Goat/Cattle | RL_PROLONGED_RESTING_DEVIATION_* | HighHealthAlertEvent (not TheftEvent) |
+| 4 | Sabotage / Device Tamper Detection | - | RL_DEVICE_SABOTAGE_CHECK, RL_SYSTEM_INTEGRITY_CHECK | SabotageTheftIndicator001, with DeviceSabotageWarning or DeviceOfflineWarning |
 | 5 | High-Speed Flight (Cellfie scale, 100 Sheep) | Sheep | RL_THEFT_IN_PROGRESS, RL_FENCE_BREACH_THEFT_SPEED | HighSpeedTheftEvent |
 
 ---

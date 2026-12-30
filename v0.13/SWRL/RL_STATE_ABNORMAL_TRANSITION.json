@@ -1,7 +1,11 @@
-swrlb:subtract(?result1, ?sp, ?bv) ^ swrlb:multiply(?result3, ?result2, 100) ^
- LFTDO3:hasSpeed(?ggs, ?sp) ^ swrlb:divide(?result2, ?result1, ?sp) ^ 
- LFTDO3:GoatGrazingState(?ggs) ^ swrlb:greaterThan(?result3, ?dv) ^ 
- LFTDO3:hasBehaviourStateDeviation(?ggs, ?dv) ^ 
- LFTDO3:hasBehaviourStateBaselineValues(?ggs, ?bv) -> 
- LFTDO3:transitionsTo(?ggs, LFTDO3:UnsualGoatMovement) ^ 
- LFTDO3:inferredByRule(LFTDO3:UnsualGoatMovement, "RL_STATE_ABNORMAL_TRANSITION")
+swrlb:subtract(?result1, ?sp, ?bv) ^
+swrlb:multiply(?result3, ?result2, 100) ^
+hasSpeed(?ggs, ?sp) ^
+swrlb:divide(?result2, ?result1, ?bv) ^
+GoatGrazingState(?ggs) ^
+hasBehaviourStateDeviation(?ggs, ?dv) ^
+swrlb:greaterThan(?result3, ?dv) ^
+hasBehaviourStateBaselineValues(?ggs, ?bv)
+->
+transitionsTo(?ggs, UnusualGoatMovement) ^
+inferredByRule(UnusualGoatMovement, "RL_STATE_ABNORMAL_TRANSITION")

@@ -1,5 +1,11 @@
-LFTDO3:Livestock(?s) ^ LFTDO3:isAttachedToDevice(?s, ?dev) ^ LFTDO3:Device(?dev) ^
- LFTDO3:hasLatitude(?dev, ?lat) ^ LFTDO3:hasCurrentLocation(?s, ?currLoc) ^
- LFTDO3:Location(?currLoc) ^ LFTDO3:hasMinLat(?currLoc, ?MinLat) ^
- swrlb:lessThan(?lat, ?MinLat) -> LFTDO3:isOutsideGeofence(?s, true) ^
- LFTDO3:inferredByRule(?s, "RL_GEOFENCE_SOUTH")
+Livestock(?s) ^
+hasMinLat(?currLoc, ?MinLat) ^
+Device(?dev) ^
+hasLatitude(?dev, ?lat) ^
+swrlb:lessThan(?lat, ?MinLat) ^
+isAttachedToDevice(?s, ?dev) ^
+hasCurrentLocation(?s, ?currLoc) ^
+Location(?currLoc)
+->
+isOutsideGeofence(?s, true) ^
+inferredByRule(?s, "RL_GEOFENCE_SOUTH")

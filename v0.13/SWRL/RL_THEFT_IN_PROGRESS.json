@@ -1,13 +1,25 @@
-LFTDO3:Livestock(?s) ^ LFTDO3:exhibits(?s, ?running) ^ LFTDO3:Behaviour(?running) ^ 
-LFTDO3:hasDuration(?running, ?duration) ^ LFTDO3:isAttachedToDevice(?s, ?dev) ^ LFTDO3:Device(?dev) ^ 
-LFTDO3:hasComponent(?dev, ?sensorComp) ^ LFTDO3:Sensor(?sensorComp) ^ 
-LFTDO3:generatesData(?sensorComp, ?sensorData) ^ LFTDO3:SensorData(?sensorData) ^ 
-LFTDO3:hasValue(?sensorData, ?speed) ^ LFTDO3:hasUoM(?sensorData, "m/s") ^ 
-LFTDO3:hasCurrentBehaviourState(?running, ?NormSheeprunningState) ^ 
-LFTDO3:BehaviourState(?NormSheeprunningState) ^ LFTDO3:hasBehaviourStateBaselineValues(?NormSheeprunningState, ?baseSpeed) ^ 
-LFTDO3:hasDurationBaseline(?NormSheeprunningState, ?baseDuration) ^ swrlb:greaterThan(?speed, ?baseSpeed) ^ 
-LFTDO3:isOutsideGeofence(?s, true) ^ LFTDO3:hasCurrentStatus(?s, ?statusEventUpd) ^ 
-LFTDO3:StatusUpdateEvent(?statusEventUpd) ^ LFTDO3:hasStatus(?statusEventUpd, "Pending") -> 
-LFTDO3:transitionsTo(?NormSheeprunningState, LFTDO3:HighSpeedTheftState) ^ 
-LFTDO3:triggers(LFTDO3:HighSpeedTheftState,LFTDO3:HighSpeedTheftEvent) ^  
-LFTDO3:inferredByRule(LFTDO3:HighSpeedTheftState, "RL_THEFT_IN_PROGRESS")
+Livestock(?s) ^
+Sensor(?sensorComp) ^
+StatusUpdateEvent(?statusEventUpd) ^
+SensorData(?sensorData) ^
+hasValue(?sensorData, ?speed) ^
+hasComponent(?dev, ?sensorComp) ^
+Device(?dev) ^
+exhibits(?s, ?running) ^
+generatesData(?sensorComp, ?sensorData) ^
+hasCurrentStatus(?s, ?statusEventUpd) ^
+BehaviourState(?NormSheeprunningState) ^
+hasDuration(?running, ?duration) ^
+hasUoM(?sensorData, "m/s") ^
+isAttachedToDevice(?s, ?dev) ^
+hasStatus(?statusEventUpd, "Pending") ^
+hasBehaviourStateBaselineValues(?NormSheeprunningState, ?baseSpeed) ^
+hasCurrentBehaviourState(?running, ?NormSheeprunningState) ^
+hasDurationBaseline(?NormSheeprunningState, ?baseDuration) ^
+Behaviour(?running) ^
+swrlb:greaterThan(?speed, ?baseSpeed) ^
+isOutsideGeofence(?s, true)
+->
+triggers(HighSpeedTheftState, HighSpeedTheftEvent) ^
+inferredByRule(HighSpeedTheftState, "RL_THEFT_IN_PROGRESS") ^
+transitionsTo(?NormSheeprunningState, HighSpeedTheftState)

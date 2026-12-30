@@ -1,0 +1,19 @@
+Sensor(?sensorComp) ^
+SensorData(?sensorData) ^
+hasUoM(?sensorData, "Celsius") ^
+hasComponent(?dev, ?sensorComp) ^
+Device(?dev) ^
+exhibits(?ls, ?anyBehaviour) ^
+generatesData(?sensorComp, ?sensorData) ^
+hasCurrentBehaviourState(?anyBehaviour, ?NormState) ^
+hasValue(?sensorData, ?cTemp) ^
+Livestock(?ls) ^
+Behaviour(?anyBehaviour) ^
+BehaviourState(?NormState) ^
+hasBaseLineTemp(?NormState, ?baseTemp) ^
+isAttachedToDevice(?ls, ?dev) ^
+swrlb:greaterThanOrEqual(?cTemp, ?baseTemp)
+->
+transitionsTo(?NormState, UnusualHealthState) ^
+inferredByRule(UnusualHealthState, "RL_LIVESTOCK_FEVER_DETECTION") ^
+triggers(UnusualHealthState, HighHealthAlertEvent)

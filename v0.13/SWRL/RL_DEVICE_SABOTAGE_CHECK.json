@@ -1,5 +1,8 @@
-LFTDO4:Device(?d) ^ LFTDO4:hasPowerStatus(?d, "Off") ^ 
-LFTDO4:hasCurrentLocation(?d, ?restricted) ^ LFTDO4:RestrictedArea(?restricted) -> 
-LFTDO4:hasLivestockIndicator(?d, LFTDO4:SabotageTheftIndicator001) ^ 
-LFTDO4:hasSystemStatus(?d, "DeviceSabotageWarning") ^ 
-LFTDO4:inferredByRule(LFTDO4:SabotageTheftIndicator001, "RL_DEVICE_SABOTAGE_CHECK")
+Device(?d) ^
+hasPowerStatus(?d, "Off") ^
+hasCurrentLocation(?d, ?restricted) ^
+RestrictedArea(?restricted)
+->
+hasLivestockIndicator(?d, SabotageTheftIndicator001) ^
+hasSystemStatus(?d, "DeviceSabotageWarning") ^
+inferredByRule(SabotageTheftIndicator001, "RL_DEVICE_SABOTAGE_CHECK")

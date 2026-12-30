@@ -1,19 +1,24 @@
-LFTDO4:hasBehaviourStateBaselineValues(?normalState, ?baseV) ^ 
-LFTDO4:isAttachedToDevice(?cattle, ?dev) ^ LFTDO4:Sensor(?sensorComp) ^ 
-LFTDO4:Running(?running) ^ LFTDO4:SensorData(?sensorData) ^ 
-LFTDO4:hasComponent(?dev, ?sensorComp) ^ LFTDO4:Device(?dev) ^ 
-LFTDO4:hasUoM(?sensorData, "km/h") ^ 
-LFTDO4:generatesData(?sensorComp, ?sensorData) ^ 
-swrlb:divide(?speedFraction, ?speedDif, ?baseV) ^ 
-swrlb:greaterThan(?speedDifPercentage, ?baseDiv) ^ 
-swrlb:subtract(?speedDif, ?cSpeed, ?baseV) ^ 
-LFTDO4:hasBehaviourStateDeviation(?normalState, ?baseDiv) ^ 
-LFTDO4:Livestock(?cattle) ^ 
-LFTDO4:hasCurrentBehaviourState(?running, ?normalState) ^ 
-swrlb:multiply(?speedDifPercentage, ?speedFraction, 100) ^ 
-LFTDO4:hasValue(?sensorData, ?cSpeed) ^ 
-LFTDO4:exhibits(?cattle, ?running) ^ 
-LFTDO4:CattleRunningState(?normalState) -> LFTDO4:transitionsTo(?normalState, LFTDO4:HighSpeedTheftState) ^ 
-LFTDO4:inferredByRule(LFTDO4:HighSpeedTheftState, "RL_COMPLEXTHEFT_CORRELATION") ^ 
-LFTDO4:hasSystemStatus(?dev, "Complex Theft Event detected: Multiple biological indicators to be verified") ^ 
-LFTDO4:isCharacterisedBy(LFTDO4:HighSpeedTheftState, LFTDO4:HighSpeedTheftIndicator)
+hasBehaviourStateBaselineValues(?normalState, ?baseV) ^
+isAttachedToDevice(?cattle, ?dev) ^
+Sensor(?sensorComp) ^
+Running(?running) ^
+SensorData(?sensorData) ^
+hasComponent(?dev, ?sensorComp) ^
+Device(?dev) ^
+hasUoM(?sensorData, "km/h") ^
+generatesData(?sensorComp, ?sensorData) ^
+swrlb:divide(?speedFraction, ?speedDif, ?baseV) ^
+swrlb:greaterThan(?speedDifPercentage, ?baseDiv) ^
+swrlb:subtract(?speedDif, ?cSpeed, ?baseV) ^
+hasBehaviourStateDeviation(?normalState, ?baseDiv) ^
+Livestock(?cattle) ^
+hasCurrentBehaviourState(?running, ?normalState) ^
+swrlb:multiply(?speedDifPercentage, ?speedFraction, 100) ^
+hasValue(?sensorData, ?cSpeed) ^
+exhibits(?cattle, ?running) ^
+CattleRunningState(?normalState)
+->
+transitionsTo(?normalState, HighSpeedTheftState) ^
+inferredByRule(HighSpeedTheftState, "RL_COMPLEXTHEFT_CORRELATION") ^
+hasSystemStatus(?dev, "Complex Theft Event detected: Multiple biological indicators to be verified") ^
+isCharacterisedBy(HighSpeedTheftState, HighSpeedTheftIndicator)

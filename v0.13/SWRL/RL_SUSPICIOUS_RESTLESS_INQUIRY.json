@@ -1,6 +1,10 @@
-LFTDO3:exhibits(?ls, ?isolation) ^ LFTDO3:Restless(?restless) ^ 
-LFTDO3:Location(?sameLocation) ^ LFTDO3:Isolation(?isolation) ^ 
-LFTDO3:exhibits(?ls, ?restless) ^ LFTDO3:Livestock(?ls) ^ 
-LFTDO3:hasCurrentLocation(?ls, ?sameLocation) -> 
-LFTDO3:isSuspectedOfTheft(?ls, true) ^ 
-inferredByRule(?ls,"RL_SUSPICIOUS_RESTLESS_INQUIRY")
+Restless(?restless) ^
+exhibits(?ls, ?isolation) ^
+exhibits(?ls, ?restless) ^
+Location(?sameLocation) ^
+Isolation(?isolation) ^
+hasCurrentLocation(?ls, ?sameLocation) ^
+Livestock(?ls)
+->
+inferredByRule(?ls, "RL_SUSPICIOUS_RESTLESS_INQUIRY") ^
+isSuspectedOfTheft(?ls, true)

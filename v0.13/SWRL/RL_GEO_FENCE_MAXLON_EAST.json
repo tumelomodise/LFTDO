@@ -1,5 +1,11 @@
-LFTDO3:Livestock(?s) ^ LFTDO3:isAttachedToDevice(?s, ?dev) ^ 
-LFTDO3:Device(?dev) ^ LFTDO3:hasLongitude(?dev, ?lon) ^ 
-LFTDO3:hasCurrentLocation(?s, ?currLoc) ^ LFTDO3:Location(?currLoc) ^ 
-LFTDO3:hasMaxLon(?currLoc, ?MaxLon) ^ swrlb:greaterThan(?lon, ?MaxLon) -> 
-LFTDO3:isOutsideGeofence(?s, true) ^ LFTDO3:inferredByRule(?s, "RL_GEO_FENCE_MAXLON_EAST")
+Livestock(?s) ^
+hasLongitude(?dev, ?lon) ^
+Device(?dev) ^
+isAttachedToDevice(?s, ?dev) ^
+hasCurrentLocation(?s, ?currLoc) ^
+hasMaxLon(?currLoc, ?MaxLon) ^
+swrlb:greaterThan(?lon, ?MaxLon) ^
+Location(?currLoc)
+->
+isOutsideGeofence(?s, true) ^
+inferredByRule(?s, "RL_GEO_FENCE_MAXLON_EAST")

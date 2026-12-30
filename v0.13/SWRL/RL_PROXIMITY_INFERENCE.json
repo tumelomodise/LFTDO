@@ -1,4 +1,7 @@
-LFTDO3:Livestock(?ls) ^ LFTDO3:hasCurrentLocation(?ls, ?isLocatedIn) ^ 
-LFTDO3:Location(?isLocatedIn) ^ LFTDO3:isAdjacentTo(?ls, ?b) -> 
-LFTDO3:isNearBoundary(?ls, ?b) ^ 
-LFTDO3:inferredByRule(?ls, "RL_PROXIMITY_INFERENCE")
+isAdjacentTo(?ls, ?b) ^
+hasCurrentLocation(?ls, ?isLocatedIn) ^
+Livestock(?ls) ^
+Location(?isLocatedIn)
+->
+inferredByRule(?ls, "RL_PROXIMITY_INFERENCE") ^
+isNearBoundary(?ls, ?b)

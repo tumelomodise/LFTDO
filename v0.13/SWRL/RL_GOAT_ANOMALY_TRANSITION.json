@@ -1,25 +1,27 @@
-Livestock(?goat) ^ 
-Grazing(?grazing) ^ 
-exhibits(?goat, ?grazing) ^ 
-Device(?dev) ^ 
-isAttachedToDevice(?goat, ?dev) ^ 
-Sensor(?sensorComp) ^ 
-hasComponent(?dev, ?sensorComp) ^ 
-generatesData(?sensorComp, ?sensorData) ^ 
-SensorData(?sensorData) ^ 
-hasUoM(?sensorData, "m/s") ^ hasValue(?sensorData, ?cSpeed) ^ 
-GoatGrazingState(?normalState) ^ 
-hasCurrentBehaviourState(?grazing, ?normalState) ^ 
-hasBehaviourStateBaselineValues(?normalState, ?baseV) ^ 
-hasBehaviourStateDeviation(?normalState, ?baseDiv) ^ 
-swrlb:subtract(?speedDif, ?cSpeed, ?baseV) ^ 
-swrlb:divide(?speedFraction, ?speedDif, ?baseV) ^ 
-swrlb:multiply(?speedDifPercentage, ?speedFraction, 100) ^ 
-swrlb:greaterThan(?speedDifPercentage, ?baseDiv)
--> 
-transitionsTo(?normalState, UnusualGoatMovement) ^ 
-inferredByRule(UnusualGoatMovement, "RL_GOAT_ANOMALY_TRANSITION") ^ 
-isCharacterisedBy(UnusualGoatMovement, HighSpeedTheftIndicator) ^ 
-hasSystemStatus(?dev, "Unusual goat movement: speed above baseline")^
-triggers(UnusualGoatMovement,HighSpeedTheftEvent)^
-affectsLivestock(HighSpeedTheftEvent,?goat)
+hasComponent(?dev, ?sensorComp) ^
+swrlb:multiply(?speedDifPercentage, ?speedFraction, 100) ^
+generatesData(?sensorComp, ?sensorData) ^
+GoatGrazingState(?normalState) ^
+hasBehaviourStateBaselineValues(?normalState, ?baseV) ^
+exhibits(?goat, ?grazing) ^
+isAttachedToDevice(?goat, ?dev) ^
+hasCurrentBehaviourState(?grazing, ?normalState) ^
+Livestock(?goat) ^
+Grazing(?grazing) ^
+swrlb:greaterThan(?speedDifPercentage, ?baseDiv) ^
+hasUoM(?sensorData, "m/s") ^
+hasValue(?sensorData, ?cSpeed) ^
+hasBehaviourStateDeviation(?normalState, ?baseDiv) ^
+Device(?dev) ^
+swrlb:subtract(?speedDif, ?cSpeed, ?baseV) ^
+Sensor(?sensorComp) ^
+swrlb:divide(?speedFraction, ?speedDif, ?baseV) ^
+SensorData(?sensorData)
+->
+isCharacterisedBy(UnusualGoatMovement, HighSpeedTheftIndicator) ^
+affectsLivestock(HighSpeedTheftEvent, ?goat) ^
+inferredByRule(UnusualGoatMovement, "RL_GOAT_ANOMALY_TRANSITION") ^
+hasSystemStatus(?dev, "Unusual goat movement: speed above baseline") ^
+isSupportedBy(HighSpeedTheftIndicator, HighSpeedTheftEvent) ^
+triggers(UnusualGoatMovement, HighSpeedTheftEvent) ^
+transitionsTo(?normalState, UnusualGoatMovement)

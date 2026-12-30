@@ -1,28 +1,24 @@
-LFTDO4:Livestock(?cattle) ^ 
-LFTDO4:Grazing(?Grazing00) ^ 
-LFTDO4:exhibits(?cattle, ?Grazing00) ^ 
-LFTDO4:Device(?dev) ^ 
-LFTDO4:isAttachedToDevice(?cattle, ?dev) ^
-LFTDO4:Sensor(?sensorComp) ^ 
-LFTDO4:hasComponent(?dev, ?sensorComp) ^
-LFTDO4:SensorData(?sensorData) ^
-LFTDO4:hasUoM(?sensorData, "km/h") ^ 
-LFTDO4:generatesData(?sensorComp, ?sensorData) ^ 
-LFTDO4:hasValue(?sensorData, ?currentSpeed) ^ 
-LFTDO4:CattleGrazingState(?normalState)  ^ 
-LFTDO4:hasCurrentBehaviourState(?Grazing00, ?normalState) ^
-LFTDO4:hasBehaviourStateBaselineValues(?normalState, ?baseV) ^
-LFTDO4:hasBehaviourStateDeviation(?normalState, ?baseDiv) ^ 
-
+Livestock(?cattle) ^
+Grazing(?Grazing00) ^
+exhibits(?cattle, ?Grazing00) ^
+Device(?dev) ^
+isAttachedToDevice(?cattle, ?dev) ^
+Sensor(?sensorComp) ^
+hasComponent(?dev, ?sensorComp) ^
+SensorData(?sensorData) ^
+hasUoM(?sensorData, "km/h") ^
+generatesData(?sensorComp, ?sensorData) ^
+hasValue(?sensorData, ?currentSpeed) ^
+CattleGrazingState(?normalState) ^
+hasCurrentBehaviourState(?Grazing00, ?normalState) ^
+hasBehaviourStateBaselineValues(?normalState, ?baseV) ^
+hasBehaviourStateDeviation(?normalState, ?baseDiv) ^
 swrlb:subtract(?speedDif, ?currentSpeed, ?baseV) ^
-swrlb:divide(?speedFraction, ?speedDif, ?baseV) ^ 
-swrlb:multiply(?speedDifPercentage, ?speedFraction, 100) ^ 
-swrlb:greaterThan(?speedDifPercentage, ?baseDiv) 
--> 
-LFTDO4:transitionsTo(?normalState, LFTDO4:UnusualCowGrazingMovement) ^ 
-LFTDO4:inferredByRule(LFTDO4:UnusualCowGrazingMovement, "RL_BEHAVIOUR_DEVIATION") ^ 
-LFTDO4:hasSystemStatus(?dev, "Unusual cattle movement: speed above baseline") ^ 
-LFTDO4:isCharacterisedBy(LFTDO4:UnusualCowGrazingMovement, LFTDO4:HighSpeedTheftIndicator)
-
-
-
+swrlb:divide(?speedFraction, ?speedDif, ?baseV) ^
+swrlb:multiply(?speedDifPercentage, ?speedFraction, 100) ^
+swrlb:greaterThan(?speedDifPercentage, ?baseDiv)
+->
+transitionsTo(?normalState, UnusualCowGrazingMovement) ^
+inferredByRule(UnusualCowGrazingMovement, "RL_BEHAVIOUR_DEVIATION") ^
+hasSystemStatus(?dev, "Unusual cattle movement: speed above baseline") ^
+isCharacterisedBy(UnusualCowGrazingMovement, HighSpeedTheftIndicator)

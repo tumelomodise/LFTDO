@@ -16,9 +16,9 @@
      xmlns:LFTDO3="http://www.semanticweb.org/209332175/ontologies/2024/LFTDO#"
      xmlns:LFTDO4="https://github.com/tumelomodise/LFTDO#">
     <owl:Ontology rdf:about="https://github.com/tumelomodise/LFTDO">
-        <terms:title xml:lang="en">Livestock Farming Theft Detection Ontology (LFTDO)</terms:title>
         <owl:versionIRI rdf:resource="https://github.com/tumelomodise/LFTDO/tree/main/v0.13"/>
         <terms:license>https://creativecommons.org/licenses/by/4.0/</terms:license>
+        <terms:title xml:lang="en">Livestock Farming Theft Detection Ontology (LFTDO)</terms:title>
         <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Livestock Farming Theft Detection Ontology(LFTDO)
 Author: Tumelo Modise, 209332175,Date : 13 September 2023,
 Updated: 28/12/2026
@@ -60,6 +60,12 @@ LFTDO standardizes the data structures, integration, and knowledge representatio
     <!-- http://purl.org/dc/terms/license -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
     
 
 
@@ -3995,7 +4001,6 @@ sub-classes:
     <!-- https://github.com/tumelomodise/LFTDO#Boundary -->
 
     <owl:Class rdf:about="https://github.com/tumelomodise/LFTDO#Boundary">
-        <rdfs:label>Boundary</rdfs:label>
         <owl:equivalentClass>
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
@@ -4065,6 +4070,7 @@ sub-classes:
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:comment>The RestrictedArea is a location in a farm that isSecuredGuardedBy only EndUser device.</rdfs:comment>
+        <rdfs:label>Boundary</rdfs:label>
     </owl:Class>
     
 
@@ -4383,7 +4389,6 @@ e.g. Cattle with an Abnormal Body Temperatute has a hasBodyTemperature outside t
     <!-- https://github.com/tumelomodise/LFTDO#CattleWithNormalBodyTempareture -->
 
     <owl:Class rdf:about="https://github.com/tumelomodise/LFTDO#CattleWithNormalBodyTempareture">
-        <rdfs:label>CattleWithNormalBodyTempareture</rdfs:label>
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
@@ -4411,6 +4416,7 @@ e.g. Cattle with an Abnormal Body Temperatute has a hasBodyTemperature outside t
 deviates from an normal body temperature of a healthy adult cow, which ranges from 38°C to 39.3°C, with an average of approximately 38.6°C.The the exceeded deviation from the norm could indicate synificant anomly and resulting in a potential theft or health alert issued to the farmer. 
 
 e.g. Cattle with an Abnormal Body Temperatute has a hasBodyTemperature outside the normal range [&gt;=38,&gt;39.3]</rdfs:comment>
+        <rdfs:label>CattleWithNormalBodyTempareture</rdfs:label>
     </owl:Class>
     
 
@@ -5364,7 +5370,6 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
     <!-- https://github.com/tumelomodise/LFTDO#Fever -->
 
     <owl:Class rdf:about="https://github.com/tumelomodise/LFTDO#Fever">
-        <rdfs:label>Fever</rdfs:label>
         <rdfs:subClassOf rdf:resource="https://github.com/tumelomodise/LFTDO#HealthCondition"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -5385,6 +5390,7 @@ In ATOL under: animal trait of livestock-&gt;animal welfare trait-&gt;psychoneur
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:comment>Fever  is a health condition</rdfs:comment>
+        <rdfs:label>Fever</rdfs:label>
     </owl:Class>
     
 
@@ -6429,7 +6435,6 @@ Sub-classes:
     <!-- https://github.com/tumelomodise/LFTDO#Resting -->
 
     <owl:Class rdf:about="https://github.com/tumelomodise/LFTDO#Resting">
-        <rdfs:label>Resting</rdfs:label>
         <rdfs:subClassOf rdf:resource="https://github.com/tumelomodise/LFTDO#Behaviour"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -6457,6 +6462,7 @@ Sub-classes:
         </rdfs:subClassOf>
         <rdfs:comment>1.Resting is a behaviour
 2.Resting can be a normal or abnormal behaviour state based on duration of the rest</rdfs:comment>
+        <rdfs:label>Resting</rdfs:label>
     </owl:Class>
     
 
@@ -40473,6 +40479,15 @@ Main Entities:
     <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#v">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#Loc">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#t">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#v">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sensorComp">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
@@ -40653,25 +40668,25 @@ Main Entities:
     <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#grazing">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1">
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#result1">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp">
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#sp">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#bv">
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#bv">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result3">
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#result3">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result2">
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#result2">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs">
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#ggs">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv">
+    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#dv">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#restless">
@@ -45072,9 +45087,9 @@ Main Entities:
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
                         <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#subtract"/>
                         <swrl:arguments rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1"/>
-                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp"/>
-                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#bv"/>
+                            <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#result1"/>
+                            <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#sp"/>
+                            <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#bv"/>
                         </swrl:arguments>
                     </rdf:Description>
                 </rdf:first>
@@ -45088,11 +45103,11 @@ Main Entities:
                                 <swrl:arguments>
                                     <rdf:Description>
                                         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                        <rdf:first rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result3"/>
+                                        <rdf:first rdf:resource="https://github.com/tumelomodise/LFTDO#result3"/>
                                         <rdf:rest>
                                             <rdf:Description>
                                                 <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                <rdf:first rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result2"/>
+                                                <rdf:first rdf:resource="https://github.com/tumelomodise/LFTDO#result2"/>
                                                 <rdf:rest>
                                                     <rdf:Description>
                                                         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
@@ -45113,8 +45128,8 @@ Main Entities:
                                     <rdf:Description>
                                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
                                         <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasSpeed"/>
-                                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
-                                        <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp"/>
+                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#ggs"/>
+                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#sp"/>
                                     </rdf:Description>
                                 </rdf:first>
                                 <rdf:rest>
@@ -45125,9 +45140,9 @@ Main Entities:
                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
                                                 <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#divide"/>
                                                 <swrl:arguments rdf:parseType="Collection">
-                                                    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result2"/>
-                                                    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result1"/>
-                                                    <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#sp"/>
+                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#result2"/>
+                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#result1"/>
+                                                    <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#bv"/>
                                                 </swrl:arguments>
                                             </rdf:Description>
                                         </rdf:first>
@@ -45138,7 +45153,7 @@ Main Entities:
                                                     <rdf:Description>
                                                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
                                                         <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#GoatGrazingState"/>
-                                                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
+                                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#ggs"/>
                                                     </rdf:Description>
                                                 </rdf:first>
                                                 <rdf:rest>
@@ -45148,8 +45163,8 @@ Main Entities:
                                                             <rdf:Description>
                                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
                                                                 <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasBehaviourStateDeviation"/>
-                                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
-                                                                <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv"/>
+                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#ggs"/>
+                                                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#dv"/>
                                                             </rdf:Description>
                                                         </rdf:first>
                                                         <rdf:rest>
@@ -45160,8 +45175,8 @@ Main Entities:
                                                                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
                                                                         <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
                                                                         <swrl:arguments rdf:parseType="Collection">
-                                                                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#result3"/>
-                                                                            <rdf:Description rdf:about="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#dv"/>
+                                                                            <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#result3"/>
+                                                                            <rdf:Description rdf:about="https://github.com/tumelomodise/LFTDO#dv"/>
                                                                         </swrl:arguments>
                                                                     </rdf:Description>
                                                                 </rdf:first>
@@ -45172,8 +45187,8 @@ Main Entities:
                                                                             <rdf:Description>
                                                                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
                                                                                 <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasBehaviourStateBaselineValues"/>
-                                                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
-                                                                                <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#bv"/>
+                                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#ggs"/>
+                                                                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#bv"/>
                                                                             </rdf:Description>
                                                                         </rdf:first>
                                                                         <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -45200,7 +45215,7 @@ Main Entities:
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#transitionsTo"/>
-                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#ggs"/>
+                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#ggs"/>
                         <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#UnusualGoatMovement"/>
                     </rdf:Description>
                 </rdf:first>
@@ -45428,151 +45443,6 @@ Main Entities:
     </rdf:Description>
     <rdf:Description>
         <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
-        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Flags daytime temperatures (≥ 35°C) as &quot;Extreme Heat&quot; to provide context for high heart rates.</rdfs:comment>
-        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RL_EXTREME_HEAT_CONTEXT</rdfs:label>
-        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
-        <swrl:body>
-            <rdf:Description>
-                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                <rdf:first>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#Location"/>
-                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#Loc"/>
-                    </rdf:Description>
-                </rdf:first>
-                <rdf:rest>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                        <rdf:first>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasEnvValue"/>
-                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t"/>
-                                <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#v"/>
-                            </rdf:Description>
-                        </rdf:first>
-                        <rdf:rest>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                <rdf:first>
-                                    <rdf:Description>
-                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
-                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#OccursAtLocation"/>
-                                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t"/>
-                                        <swrl:argument2 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#Loc"/>
-                                    </rdf:Description>
-                                </rdf:first>
-                                <rdf:rest>
-                                    <rdf:Description>
-                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                        <rdf:first>
-                                            <rdf:Description>
-                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                                                <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#AmbientTemperature"/>
-                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t"/>
-                                            </rdf:Description>
-                                        </rdf:first>
-                                        <rdf:rest>
-                                            <rdf:Description>
-                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                                <rdf:first>
-                                                    <rdf:Description>
-                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
-                                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
-                                                        <swrl:arguments>
-                                                            <rdf:Description>
-                                                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                                <rdf:first rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#v"/>
-                                                                <rdf:rest>
-                                                                    <rdf:Description>
-                                                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                                        <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</rdf:first>
-                                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                                                                    </rdf:Description>
-                                                                </rdf:rest>
-                                                            </rdf:Description>
-                                                        </swrl:arguments>
-                                                    </rdf:Description>
-                                                </rdf:first>
-                                                <rdf:rest>
-                                                    <rdf:Description>
-                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                                        <rdf:first>
-                                                            <rdf:Description>
-                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasTemporalContext"/>
-                                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t"/>
-                                                                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</swrl:argument2>
-                                                            </rdf:Description>
-                                                        </rdf:first>
-                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                                                    </rdf:Description>
-                                                </rdf:rest>
-                                            </rdf:Description>
-                                        </rdf:rest>
-                                    </rdf:Description>
-                                </rdf:rest>
-                            </rdf:Description>
-                        </rdf:rest>
-                    </rdf:Description>
-                </rdf:rest>
-            </rdf:Description>
-        </swrl:body>
-        <swrl:head>
-            <rdf:Description>
-                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                <rdf:first>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#ExtremeHeat"/>
-                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t"/>
-                    </rdf:Description>
-                </rdf:first>
-                <rdf:rest>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                        <rdf:first>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#inferredByRule"/>
-                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#HighEnvTheftIndicator001"/>
-                                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RL_BEHAVIOUR_DEVIATION</swrl:argument2>
-                            </rdf:Description>
-                        </rdf:first>
-                        <rdf:rest>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                <rdf:first>
-                                    <rdf:Description>
-                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
-                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#isCharacterisedBy"/>
-                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#DayAmbientTemp001"/>
-                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#HighEnvTheftIndicator001"/>
-                                    </rdf:Description>
-                                </rdf:first>
-                                <rdf:rest>
-                                    <rdf:Description>
-                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                        <rdf:first>
-                                            <rdf:Description>
-                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                                                <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#ExtremeDayTimeHeat"/>
-                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/209332175/ontologies/2024/003/LFTDO#t"/>
-                                            </rdf:Description>
-                                        </rdf:first>
-                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                                    </rdf:Description>
-                                </rdf:rest>
-                            </rdf:Description>
-                        </rdf:rest>
-                    </rdf:Description>
-                </rdf:rest>
-            </rdf:Description>
-        </swrl:head>
-    </rdf:Description>
-    <rdf:Description>
-        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
         <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Triggers when the device latitude exceeds the defined maximum northern coordinate.</rdfs:comment>
         <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RL_MODERATEHEAT_CONTEXT</rdfs:label>
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
@@ -45697,6 +45567,151 @@ Main Entities:
                                     </rdf:Description>
                                 </rdf:first>
                                 <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Flags daytime temperatures (≥ 35°C) as &quot;Extreme Heat&quot; to provide context for high heart rates.</rdfs:comment>
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RL_EXTREME_HEAT_CONTEXT</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#Location"/>
+                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#Loc"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasEnvValue"/>
+                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#t"/>
+                                <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#v"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#OccursAtLocation"/>
+                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#t"/>
+                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#Loc"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#AmbientTemperature"/>
+                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#t"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
+                                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                                                        <swrl:arguments>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                                                <rdf:first rdf:resource="https://github.com/tumelomodise/LFTDO#v"/>
+                                                                <rdf:rest>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                                                        <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</rdf:first>
+                                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                                    </rdf:Description>
+                                                                </rdf:rest>
+                                                            </rdf:Description>
+                                                        </swrl:arguments>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#hasTemporalContext"/>
+                                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#t"/>
+                                                                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DayTime</swrl:argument2>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#ExtremeHeat"/>
+                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#t"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#inferredByRule"/>
+                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#HighEnvTheftIndicator001"/>
+                                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RL_EXTREME_HEAT_CONTEXT</swrl:argument2>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#isCharacterisedBy"/>
+                                        <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#DayAmbientTemp001"/>
+                                        <swrl:argument2 rdf:resource="https://github.com/tumelomodise/LFTDO#HighEnvTheftIndicator001"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                <swrl:classPredicate rdf:resource="https://github.com/tumelomodise/LFTDO#ExtremeDayTimeHeat"/>
+                                                <swrl:argument1 rdf:resource="https://github.com/tumelomodise/LFTDO#t"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
                             </rdf:Description>
                         </rdf:rest>
                     </rdf:Description>

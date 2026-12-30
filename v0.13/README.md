@@ -1,6 +1,6 @@
 # LFTDO - Livestock Farming Theft Detection Ontology
 
-[![WIDOCO](https://img.shields.io/badge/Documentation-WIDOCO-blue)](https://github.com/tumelomodise/LFTDO/blob/main/v0.13/docs/widoco/index-en.html)
+[![WIDOCO(https://img.shields.io/badge/Documentation-WIDOCO-blue)](https://github.com/tumelomodise/LFTDO/blob/main/v0.13/docs/widoco/index-en.html)
 [![OWL 2 DL](https://img.shields.io/badge/OWL-2%20DL%20(SROIQ(D))-1F4E79)](https://www.w3.org/TR/owl2-profiles/)
 [![OOPS!](https://img.shields.io/badge/OOPS!-no%20critical%20pitfalls-brightgreen)](https://oops.linkeddata.es/)
 [![License](https://img.shields.io/badge/License-CC%20BY%204.0-blue)](https://creativecommons.org/licenses/by/4.0/)
@@ -20,7 +20,7 @@ The **Livestock Farming Theft Detection Ontology (LFTDO)** is a domain-specific 
 The LFTDO is the knowledge core of the **Onto-AIoTA** (Ontology-based IoT AI Architecture), where it functions as the Semantic Layer transforming raw sensor data into classified, severity-graded theft alerts through 27 SWRL inference rules.
 
 > **Research Context:**  Master of Computer Science dissertation - Tshwane University of Technology (TUT). 
-> **Researcher:** Tumelo Modise 
+> **Researcher:** Mr. Tumelo Modise 
 > **Supervisors:** Dr. A Buitendag   
 > **Co-Supervisors:** Prof JC Jansen van Vuuren and Dr. Z Dawood   
 > **Namespace:** `https://github.com/tumelomodise/LFTDO#`
@@ -117,7 +117,7 @@ LFTDO/
 | **Current Version** | v0.13 |
 | **OWL Profile** | OWL 2 DL (SROIQ(D)) |
 | **Reasoner** | Pellet (primary) \| HermiT (secondary validation) |
-| **Total Axioms** | 22,769 (15,967 logical, 2,398 declaration, 4,404 annotation) |
+| **Total Axioms** | 22,770 (15,967 logical, 2,399 declaration, 4,404 annotation) |
 | **Classes** | 105 |
 | **Object Properties** | 107 (Protégé shows 108, as it also counts owl:topObjectProperty) |
 | **Data Properties** | 173 (Protégé shows 174, as it also counts owl:topDataProperty) |
@@ -232,7 +232,7 @@ All eight Competency Questions are implemented as SPARQL queries. See `v0.13/SPA
 | v0.04 | Initial ABox (Scenarios 1 to 2) + Annotation Assertions | 100% | ~14,000 |
 | v0.05–v0.11 | Iterative OOPS! maintenance cycles + ABox expansion | 100% | Incremental |
 | v0.12 | Cellfie ABox loading (1,999 individuals) + full CQ validation | 100% | 22,589 |
-| **v0.13** | **Final: 2,011 individuals (Cellfie), full CQ validation (Snap SPARQL over Pellet), OOPS! P05/P19/P20/P08 fixes** | **No critical pitfalls (P11, P13, P22 remain)** | **22,769** |
+| **v0.13** | **Final: 2,011 individuals (Cellfie), full CQ validation (Snap SPARQL over Pellet), OOPS! P05/P19/P20/P08 fixes** | **No critical pitfalls (P11, P13, P22 remain)** | **22,770** |
 ---
 
 ## LLM Evaluation

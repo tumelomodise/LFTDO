@@ -70,6 +70,10 @@ LFTDO/
 │   │   ├── CQ7.sql
 │   │   └── CQ8.sql
 │   └── docs/
+│       ├── LFTDO_Conceptual_Diagram.png          ← v0.13 conceptual model
+│       ├── Scenario1_Goat_BehaviouralAnomaly.png ← ABox Scenario 1 reasoning chain
+│       ├── Scenario2_Cow_ComplexTheft.png        ← ABox Scenario 2 reasoning chain
+│       ├── Scenario4_Sabotage_DeviceTamper.png   ← ABox Scenario 4 (Scenario 3 in the JoWS article)
 │       └── widoco/
 │           ├── index-en.html
 │           └── [additional files]

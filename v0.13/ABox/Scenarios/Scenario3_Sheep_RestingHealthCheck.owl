@@ -14,7 +14,7 @@
     <owl:Ontology rdf:about="https://github.com/tumelomodise/LFTDO/v0.13/ABox/Scenarios/Scenario3_Sheep_RestingHealthCheck">
         <dcterms:license>https://creativecommons.org/licenses/by/4.0/</dcterms:license>
         <dcterms:title xml:lang="en">LFTDO v0.13 - ABox Scenario 3: Sheep Resting Health Check</dcterms:title>
-        <rdfs:comment>ABox Scenario 3: Resting behaviour health check. Sheep081 and Sheep082 (movement intensity) and Sheep088 and Sheep089 (step count) rest longer than the 4000 s baseline; Sheep084, Sheep087 and Sheep090 rest for less and are controls. Expected: RL_PROLONGED_RESTING_DEVIATION_INTENSITY and _STEPCOUNT move NormalSheepRestingState to UnusualRestingState, which triggers HighHealthAlertEvent and no TheftEvent. Self-contained: the complete LFTDO v0.13 classes, properties and 27 SWRL rules, with only this scenario&apos;s individuals, copied unchanged from LFTDO_v0.13.owl.</rdfs:comment>
+        <rdfs:comment>ABox Scenario 3: Resting behaviour health check. Sheep081 and Sheep082 (movement intensity) and Sheep088 and Sheep089 (step count) rest longer than the 4000 s baseline; Sheep084, Sheep087 and Sheep090 rest for less and are controls. Expected: RL_PROLONGED_RESTING_DEVIATION_INTENSITY and _STEPCOUNT move NormalSheepRestingState to UnusualRestingState, which triggers HighHealthAlertEvent and not HighSpeedTheftEvent. Self-contained: the complete LFTDO v0.13 classes, properties and 27 SWRL rules, with only this scenario&apos;s individuals, copied unchanged from LFTDO_v0.13.owl.</rdfs:comment>
         <owl:versionInfo>0.13</owl:versionInfo>
     </owl:Ontology>
     

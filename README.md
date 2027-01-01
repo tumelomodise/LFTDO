@@ -185,6 +185,8 @@ Livestock
 | 4 | Sabotage / Device Tamper Detection | - | RL_DEVICE_SABOTAGE_CHECK, RL_SYSTEM_INTEGRITY_CHECK | SabotageTheftIndicator001, with DeviceSabotageWarning or DeviceOfflineWarning |
 | 5 | High-Speed Flight (Cellfie scale, 100 Sheep) | Sheep | RL_THEFT_IN_PROGRESS, RL_FENCE_BREACH_THEFT_SPEED | HighSpeedTheftEvent |
 
+Reasoning-chain diagrams for Scenarios 1, 2 and 4 are in [v0.13/docs/](https://github.com/tumelomodise/LFTDO/tree/main/v0.13/docs). The JoWS article numbers the sabotage case (ABox Scenario 4) as Scenario 3.
+
 ---
 
 ## Loading the ABox via Cellfie (Protégé 5.5.0)

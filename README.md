@@ -1,5 +1,6 @@
 # LFTDO - Livestock Farming Theft Detection Ontology
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25212071.svg)](https://doi.org/10.5281/zenodo.25212071)
 [![WIDOCO](https://img.shields.io/badge/Documentation-WIDOCO-blue)](https://github.com/tumelomodise/LFTDO/blob/main/v0.13/docs/widoco/index-en.html)
 [![OWL 2 DL](https://img.shields.io/badge/OWL-2%20DL%20(SROIQ(D))-1F4E79)](https://www.w3.org/TR/owl2-profiles/)
 [![OOPS!](https://img.shields.io/badge/OOPS!-no%20critical%20pitfalls-brightgreen)](https://oops.linkeddata.es/)
@@ -23,7 +24,8 @@ The LFTDO is the knowledge core of the **Onto-AIoTA** (Ontology-based IoT AI Arc
 > **Researcher:** Mr. Tumelo Modise 
 > **Supervisors:** Dr. A Buitendag   
 > **Co-Supervisors:** Prof JC Jansen van Vuuren and Dr. Z Dawood   
-> **Namespace:** `https://github.com/tumelomodise/LFTDO#`
+> **Namespace:** `https://github.com/tumelomodise/LFTDO#`  
+> **DOI:** v0.13 [10.5281/zenodo.25212071](https://doi.org/10.5281/zenodo.25212071); all versions [10.5281/zenodo.25212070](https://doi.org/10.5281/zenodo.25212070)  
 ---
 ## Repository Structure
 ```
@@ -68,7 +70,10 @@ LFTDO/
 │   │   ├── CQ5.sql
 │   │   ├── CQ6.sql
 │   │   ├── CQ7.sql
-│   │   └── CQ8.sql
+│   │   ├── CQ8.sql
+│   │   ├── Scenario3_RestingHealthCheck.sql
+│   │   ├── Scenario4_DeviceSabotage.sql
+│   │   └── Scenario5_HighSpeedFlight.sql
 │   └── docs/
 │       ├── LFTDO_Conceptual_Diagram.png          ← v0.13 conceptual model
 │       ├── Scenario1_Goat_BehaviouralAnomaly.png ← ABox Scenario 1 reasoning chain
@@ -212,7 +217,7 @@ File pair structure:
 
 ## SPARQL Queries (CQ1 to CQ8)
 
-All eight Competency Questions are implemented as SPARQL queries. See `v0.13/SPARQL/`.
+All eight Competency Questions are implemented as SPARQL queries. See `v0.13/SPARQL/`. CQ8 shows the reasoning chain for ABox Scenarios 1 and 2; `Scenario3_RestingHealthCheck.sql`, `Scenario4_DeviceSabotage.sql` and `Scenario5_HighSpeedFlight.sql` do the same for Scenarios 3 to 5. Run them in the Snap SPARQL Query view after Pellet has classified the ontology.
 
 | CQ | Purpose |
 |---|---|
@@ -263,7 +268,19 @@ The Onto-AIoTA and LFTDO artefacts were evaluated by five LLM agents - **ChatGPT
 
 ## Citation
 
+To cite the ontology release, use the Zenodo record (version 0.13: [10.5281/zenodo.25212071](https://doi.org/10.5281/zenodo.25212071); all versions: [10.5281/zenodo.25212070](https://doi.org/10.5281/zenodo.25212070)).
+
 ```bibtex
+@dataset{modise_2027_lftdo_v013,
+  author    = {Tumelo Modise},
+  title     = {LFTDO: Livestock Farming Theft Detection Ontology},
+  year      = {2027},
+  version   = {0.13},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25212071},
+  url       = {https://doi.org/10.5281/zenodo.25212071}
+}
+
 @mastersthesis{LFTDO2024,
   title     = {An Ontology-based model for livestock tracking and monitoring to reduce livestock theft},
   author    = {Tumelo Modise},
